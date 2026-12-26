@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Detailing a domicilio en Antofagasta | FH Detailing</title>
-<meta name="description" content="Detailing a domicilio en Antofagasta: interior, exterior, packs, cerámico, motos, off road y flotas. Llegamos con agua y energía propias. Pagas al terminar.">
+<title>Lavado de autos a domicilio en Antofagasta | FH Detailing</title>
+<meta name="description" content="Lavado y limpieza de autos a domicilio en Antofagasta: exterior, interior y tapiz, packs, cerámico, motos y flotas. Llegamos con agua y energía propias.">
 <link rel="canonical" href="https://www.fhdetailing.cl/">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="/favicon.ico" sizes="any">
@@ -14,15 +14,15 @@
 <meta property="og:url" content="https://www.fhdetailing.cl/">
 <meta property="og:site_name" content="FH Detailing">
 <meta property="og:locale" content="es_CL">
-<meta property="og:title" content="Detailing a domicilio en Antofagasta | FH Detailing">
-<meta property="og:description" content="Vamos a tu casa u oficina con agua y energía propias. Precios por tipo de vehículo y reserva por WhatsApp.">
+<meta property="og:title" content="Lavado de autos a domicilio en Antofagasta | FH Detailing">
+<meta property="og:description" content="Lavado y limpieza de autos a domicilio, por dentro y por fuera. Precios por tipo de vehículo y reserva por WhatsApp.">
 <meta property="og:image" content="https://www.fhdetailing.cl/og.jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Van de FH Detailing, detailing a domicilio en Antofagasta">
+<meta property="og:image:alt" content="Van de FH Detailing, lavado de autos a domicilio en Antofagasta">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Detailing a domicilio en Antofagasta | FH Detailing">
-<meta name="twitter:description" content="Vamos a tu casa u oficina con agua y energía propias.">
+<meta name="twitter:title" content="Lavado de autos a domicilio en Antofagasta | FH Detailing">
+<meta name="twitter:description" content="Lavado y limpieza de autos a domicilio, por dentro y por fuera.">
 <meta name="twitter:image" content="https://www.fhdetailing.cl/og.jpeg">
 <link rel="preload" href="assets/fonts/anybody-latin-standard-italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/instrument-sans-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -200,6 +200,15 @@ html:not(.js) .cats{display:none}
   .menu{display:grid;grid-template-columns:1fr 1fr;gap:0 56px}
   .mg{margin-top:40px}
 }
+
+/* lavado a domicilio */
+.dom-txt{margin-top:18px;max-width:36em}
+.dom-txt p{font-size:16.5px;color:var(--gris)}
+.dom-txt p+p{margin-top:12px}
+.kw{margin-top:24px;border-top:1px solid var(--linea2)}
+.kw a{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:15px 0;border-bottom:1px solid var(--linea);font-weight:500;font-size:16px}
+@media (hover:hover){.kw a:hover .row-go{background:var(--teal);border-color:var(--teal)}.kw a:hover .row-go::before{border-color:#001416}}
+@media (min-width:900px){.dom-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:start}.kw{margin-top:8px}}
 
 /* la unidad */
 .uni-img{overflow:hidden;border-radius:var(--r);aspect-ratio:16/9;background:#111;margin-bottom:34px}
@@ -379,8 +388,10 @@ html:not(.js) .cats{display:none}
 {
   "@context":"https://schema.org",
   "@type":"AutoWash",
+  "@id":"https://www.fhdetailing.cl/#negocio",
   "name":"FH Detailing",
-  "description":"Detailing móvil a domicilio en Antofagasta. Equipo 100% autónomo: llega con agua, energía y herramientas propias.",
+  "description":"Lavado y limpieza de autos a domicilio en Antofagasta. Detailing interior y exterior, sellado cerámico, motos y flotas. Llegamos con agua, energía y herramientas propias.",
+  "hasOfferCatalog":{"@id":"https://www.fhdetailing.cl/#servicios"},
   "url":"https://www.fhdetailing.cl/",
   "telephone":"+56998415265",
   "email":"contacto@fhdetailing.cl",
@@ -412,7 +423,7 @@ html:not(.js) .cats{display:none}
     <div>
       <h1 class="disp hero-h"><span class="l"><span>Detailing <br class="bm">a domicilio</span></span><span class="l"><span>en Antofagasta</span></span></h1>
       <div class="hero-txt">
-        <p class="hero-p">Vamos a tu casa u oficina con agua y energía propias. Tú no pones nada: abrimos la van y empezamos.</p>
+        <p class="hero-p">Lavado y limpieza de autos a domicilio, por dentro y por fuera.</p>
         <div class="hero-cta">
           <a class="pill pill--teal" data-wa="general" href="https://wa.me/56998415265?text=Hola%20FH%20Detailing%2C%20quiero%20reservar%20un%20servicio%20para%20mi%20veh%C3%ADculo." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.41-.08-.13-.28-.2-.57-.35m-5.42 7.4h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89a11.82 11.82 0 0 0-3.48-8.42z"></path></svg> Reservar por WhatsApp</a>
           <a class="pill pill--line" href="#precios">Ver precios</a>
@@ -421,7 +432,7 @@ html:not(.js) .cats{display:none}
       </div>
     </div>
     <figure class="hero-img">
-      <picture><source media="(min-width:900px)" srcset="assets/img/hero-d.webp"><img src="assets/img/hero-m.webp" alt="La van de FH Detailing con las puertas abiertas junto a una camioneta, trabajando en una calle residencial" fetchpriority="high"></picture>
+      <picture><source media="(min-width:900px)" srcset="assets/img/hero-d.webp"><img src="assets/img/hero-m.webp" alt="Van de FH Detailing haciendo un lavado de auto a domicilio en Antofagasta" fetchpriority="high"></picture>
       <figcaption class="hero-tag"><i></i>Trabajo real en Antofagasta</figcaption>
     </figure>
   </div>
@@ -437,6 +448,26 @@ html:not(.js) .cats{display:none}
     <div id="menuList"><div class="cat-panel on" id="cat-limpieza" role="tabpanel" aria-labelledby="tab-limpieza"><h3 class="cat-h">Limpieza</h3><div class="menu"><div class="mg"><div class="mg-h"><h4 class="mg-t">Interior</h4><a class="lnk" href="#/interior">Qué incluye</a></div><button class="row" data-k="interior" data-i="0"><span class="row-img"><img src="assets/img/c-esencial.webp" alt="" loading="lazy"></span><span class="row-n">Interior Esencial<small>2 h</small></span><span class="row-r"><span class="row-p"><span class="num" data-price="" data-k="interior" data-i="0" data-v="35000">$35.000</span></span><span class="row-go" aria-hidden="true"></span></span></button><button class="row" data-k="interior" data-i="1"><span class="row-img"><img src="assets/img/c-restauracion.webp" alt="" loading="lazy"></span><span class="row-n">Restauración Interior<small>Hasta 8 h</small></span><span class="row-r"><span class="row-p"><span class="num" data-price="" data-k="interior" data-i="1" data-v="80000">$80.000</span></span><span class="row-go" aria-hidden="true"></span></span></button></div><div class="mg"><div class="mg-h"><h4 class="mg-t">Exterior</h4><a class="lnk" href="#/exterior">Qué incluye</a></div><button class="row" data-k="exterior" data-i="0"><span class="row-img"><img src="assets/img/c-express.webp" alt="" loading="lazy"></span><span class="row-n">Lavado Express<small>1 h</small></span><span class="row-r"><span class="row-p"><span class="num" data-price="" data-k="exterior" data-i="0" data-v="15000">$15.000</span></span><span class="row-go" aria-hidden="true"></span></span></button><button class="row" data-k="exterior" data-i="1"><span class="row-img"><img src="assets/img/c-detallado.webp" alt="" loading="lazy"></span><span class="row-n">Lavado detallado exterior<small>1 a 1,5 h</small></span><span class="row-r"><span class="row-p"><span class="num" data-price="" data-k="exterior" data-i="1" data-v="20000">$20.000</span></span><span class="row-go" aria-hidden="true"></span></span></button></div><div class="mg"><div class="mg-h"><h4 class="mg-t">Interior y exterior</h4><a class="lnk" href="#/packs">Qué incluye</a></div><button class="row" data-k="packs" data-i="0"><span class="row-img"><img src="assets/img/c-pack-esencial.webp" alt="" loading="lazy"></span><span class="row-n">Pack Esencial<small>2 h</small></span><span class="row-r"><span class="row-p"><span class="num" data-price="" data-k="packs" data-i="0" data-v="45000">$45.000</span><s>$55.000</s></span><span class="row-go" aria-hidden="true"></span></span></button><button class="row" data-k="packs" data-i="1"><span class="row-img"><img src="assets/img/c-pack-restauracion.webp" alt="" loading="lazy"></span><span class="row-n">Pack Restauración<small>7 a 9 h</small></span><span class="row-r"><span class="row-p"><span class="num" data-price="" data-k="packs" data-i="1" data-v="95000">$95.000</span><s>$100.000</s></span><span class="row-go" aria-hidden="true"></span></span></button></div></div></div><div class="cat-panel" id="cat-proteccion" role="tabpanel" aria-labelledby="tab-proteccion"><h3 class="cat-h">Protección</h3><div class="menu one"><div class="mg"><div class="mg-h"><h4 class="mg-t">Cerámico, PPF y mantención</h4><a class="lnk" href="#/proteccion">Qué incluye</a></div><button class="row" data-k="proteccion" data-i="0"><span class="row-img"><img src="assets/img/c-ceramico.webp" alt="" loading="lazy"></span><span class="row-n">Sellado cerámico<small>1 a 2 días</small></span><span class="row-r"><span class="row-p q">A cotizar</span><span class="row-go" aria-hidden="true"></span></span></button><button class="row" data-k="proteccion" data-i="1"><span class="row-img"><img src="assets/img/c-ppf.webp" alt="" loading="lazy"></span><span class="row-n">Protección PPF<small>Según superficie</small></span><span class="row-r"><span class="row-p q">A cotizar</span><span class="row-go" aria-hidden="true"></span></span></button><button class="row" data-k="proteccion" data-i="2"><span class="row-img"><img src="assets/img/c-mantencion.webp" alt="" loading="lazy"></span><span class="row-n">Mantención cerámica<small>1,5 a 2 h</small></span><span class="row-r"><span class="row-p"><span class="num" data-price="" data-k="proteccion" data-i="2" data-v="40000">$40.000</span></span><span class="row-go" aria-hidden="true"></span></span></button></div></div></div><div class="cat-panel" id="cat-motos" role="tabpanel" aria-labelledby="tab-motos"><h3 class="cat-h">Motos</h3><div class="menu one"><div class="mg"><div class="mg-h"><h4 class="mg-t">Pisteras y de ciudad</h4><a class="lnk" href="#/moto">Qué incluye</a></div><button class="row" data-k="moto" data-i="0"><span class="row-img"><img src="assets/img/c-moto-express.webp" alt="" loading="lazy"></span><span class="row-n">Lavado Express moto<small>1 h</small></span><span class="row-r"><span class="row-p"><span class="num" data-price="" data-k="moto" data-i="0" data-v="20000">$20.000</span></span><span class="row-go" aria-hidden="true"></span></span></button><button class="row" data-k="moto" data-i="1"><span class="row-img"><img src="assets/img/c-moto-detallado.webp" alt="" loading="lazy"></span><span class="row-n">Detallado moto pistera<small>2 h</small></span><span class="row-r"><span class="row-p"><span class="num" data-price="" data-k="moto" data-i="1" data-v="35000">$35.000</span></span><span class="row-go" aria-hidden="true"></span></span></button><button class="row" data-k="moto" data-i="2"><span class="row-img"><img src="assets/img/c-moto-sellado.webp" alt="" loading="lazy"></span><span class="row-n">Sellado completo moto<small>Jornada completa</small></span><span class="row-r"><span class="row-p q">A cotizar</span><span class="row-go" aria-hidden="true"></span></span></button></div></div></div><div class="cat-panel" id="cat-offroad" role="tabpanel" aria-labelledby="tab-offroad"><h3 class="cat-h">Off Road</h3><div class="menu one"><div class="mg"><div class="mg-h"><h4 class="mg-t">Cross, ATV y UTV</h4><a class="lnk" href="#/offroad">Qué incluye</a></div><button class="row" data-k="offroad" data-i="0"><span class="row-n">Moto cross<small>2 h</small></span><span class="row-r"><span class="row-p"><span class="num" data-price="" data-k="offroad" data-i="0" data-v="40000">$40.000</span></span><span class="row-go" aria-hidden="true"></span></span></button><button class="row" data-k="offroad" data-i="1"><span class="row-n">ATV o cuatrimoto<small>2 h</small></span><span class="row-r"><span class="row-p"><span class="num" data-price="" data-k="offroad" data-i="1" data-v="50000">$50.000</span></span><span class="row-go" aria-hidden="true"></span></span></button><button class="row" data-k="offroad" data-i="2"><span class="row-n">UTV de 2 plazas<small>3 a 4 h</small></span><span class="row-r"><span class="row-p"><span class="num" data-price="" data-k="offroad" data-i="2" data-v="65000">$65.000</span></span><span class="row-go" aria-hidden="true"></span></span></button><button class="row" data-k="offroad" data-i="3"><span class="row-n">UTV de 4 plazas<small>3 a 4 h</small></span><span class="row-r"><span class="row-p"><span class="num" data-price="" data-k="offroad" data-i="3" data-v="80000">$80.000</span></span><span class="row-go" aria-hidden="true"></span></span></button></div></div></div></div>
     <a class="ask" id="askFotos" href="https://wa.me/56998415265?text=Hola%20FH%20Detailing%2C%20no%20s%C3%A9%20qu%C3%A9%20servicio%20necesito.%20Les%20env%C3%ADo%20fotos%20de%20mi%20veh%C3%ADculo." target="_blank" rel="noopener"><span><b>¿No sabes qué necesita tu vehículo?</b>Mándanos fotos por WhatsApp y te recomendamos el servicio.</span><span class="row-go" aria-hidden="true"></span></a>
     <p class="menu-note">Vehículos fuera de estándar, como furgones, se cotizan aparte.</p>
+  </div>
+</section>
+
+<section class="sec" id="a-domicilio" style="padding-top:0">
+  <div class="wrap dom-grid">
+    <div>
+      <h2 class="disp h2">Lavado de autos a domicilio en Antofagasta</h2>
+      <div class="dom-txt">
+        <p>Lavamos y limpiamos tu auto donde esté: en tu casa, en la oficina o en el estacionamiento de tu edificio. Llegamos en una van con agua y energía propias, así que no necesitas llave de agua ni enchufe.</p>
+        <p>Eso es el detailing: un lavado y una limpieza a fondo, hechos a mano y con productos profesionales. Puedes pedir solo el exterior, solo el interior y el tapiz, o las dos cosas en un pack, para autos, SUV y camionetas en toda la comuna de Antofagasta.</p>
+      </div>
+    </div>
+    <ul class="kw">
+      <li><a href="#/exterior">Lavado exterior a domicilio<span class="row-go" aria-hidden="true"></span></a></li>
+      <li><a href="#/interior">Limpieza interior y de tapiz<span class="row-go" aria-hidden="true"></span></a></li>
+      <li><a href="#/packs">Lavado completo, por dentro y por fuera<span class="row-go" aria-hidden="true"></span></a></li>
+      <li><a href="#/moto">Lavado de motos a domicilio<span class="row-go" aria-hidden="true"></span></a></li>
+      <li><a href="#/offroad">Lavado de moto cross, ATV y UTV<span class="row-go" aria-hidden="true"></span></a></li>
+      <li><a href="#/empresas">Lavado de flotas para empresas<span class="row-go" aria-hidden="true"></span></a></li>
+    </ul>
   </div>
 </section>
 
@@ -518,7 +549,7 @@ html:not(.js) .cats{display:none}
     </div>
   </div>
 </section>
-</main>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"OfferCatalog","@id":"https://www.fhdetailing.cl/#servicios","name":"Servicios y precios de FH Detailing","itemListElement":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"Interior Esencial","description":"El servicio base de interior, para un vehículo razonablemente cuidado."},"areaServed":"Antofagasta","price":35000,"priceCurrency":"CLP","description":"Auto: $35.000. SUV o camioneta: $45.000."},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Restauración Interior","description":"Cuando el vehículo necesita un reset: uso intensivo, un traspaso o un olor que no se va."},"areaServed":"Antofagasta","price":80000,"priceCurrency":"CLP","description":"Auto: $80.000. SUV o camioneta: $95.000."},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Lavado Express","description":"Lavado rápido por fuera, sin detallado."},"areaServed":"Antofagasta","price":15000,"priceCurrency":"CLP","description":"Auto: $15.000. SUV o camioneta: $18.000."},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Lavado detallado exterior","description":"Recupera el brillo y cuida tu pintura del día a día. Ideal cada dos o tres semanas."},"areaServed":"Antofagasta","price":20000,"priceCurrency":"CLP","description":"Auto: $20.000. SUV o camioneta: $25.000."},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Pack Esencial","description":"Interior Esencial más lavado exterior."},"areaServed":"Antofagasta","price":45000,"priceCurrency":"CLP","description":"Auto: $45.000. SUV o camioneta: $55.000."},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Pack Restauración","description":"Restauración Interior más lavado exterior."},"areaServed":"Antofagasta","price":95000,"priceCurrency":"CLP","description":"Auto: $95.000. SUV o camioneta: $110.000."},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Sellado cerámico","description":"Protección de hasta 3 años."},"areaServed":"Antofagasta","description":"A cotizar"},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Protección PPF","description":"Lámina transparente para lo que se raya con mirarlo."},"areaServed":"Antofagasta","description":"A cotizar"},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Mantención cerámica","description":"Exclusivo para vehículos con tratamiento cerámico vigente."},"areaServed":"Antofagasta","price":40000,"priceCurrency":"CLP","description":"Auto: $40.000. SUV o camioneta: $50.000."},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Lavado Express moto","description":"Lavado rápido por fuera, sin detallado."},"areaServed":"Antofagasta","price":20000,"priceCurrency":"CLP"},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Detallado moto pistera","description":"Lavado y detallado completo, como mantención de uso urbano."},"areaServed":"Antofagasta","price":35000,"priceCurrency":"CLP"},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Sellado completo moto","description":"La suciedad deja de adherirse y cada lavado posterior toma la mitad del tiempo."},"areaServed":"Antofagasta","description":"A cotizar"},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Moto cross","description":"Para motos de enduro y cross."},"areaServed":"Antofagasta","price":40000,"priceCurrency":"CLP"},{"@type":"Offer","itemOffered":{"@type":"Service","name":"ATV o cuatrimoto","description":"Plásticos, neumáticos y chasis expuesto."},"areaServed":"Antofagasta","price":50000,"priceCurrency":"CLP"},{"@type":"Offer","itemOffered":{"@type":"Service","name":"UTV de 2 plazas","description":"Interior, exterior y jaula."},"areaServed":"Antofagasta","price":65000,"priceCurrency":"CLP"},{"@type":"Offer","itemOffered":{"@type":"Service","name":"UTV de 4 plazas","description":"Suma la segunda corrida de butacas."},"areaServed":"Antofagasta","price":80000,"priceCurrency":"CLP"}]}</script></main>
 
 
 <footer class="ft">
@@ -589,7 +620,7 @@ const P={
    {name:'Restauración Interior',short:'Restauración',time:'Hasta 8 h',p:{sedan:80000,suv:95000},img:'c-restauracion',alt:'Asiento trasero antes y después de una restauración interior',desc:'Cuando el vehículo necesita un reset: uso intensivo, un traspaso o un olor que no se va.',hot:1,badge:'Más completo',
     inc:['Todo lo del Interior Esencial','Butacas y tapices con extracción','Hidratación de plásticos y molduras','Manchas difíciles y zonas saturadas','Rieles, costuras y bajo asientos','Neutralización de olores en tapiz y ventilación','Limpieza de techo'],note:'Comienza entre 08:00 y 12:00 para terminar el mismo día.'}],
   faq:[['¿Cuánto demora?','Interior Esencial toma unas 2 horas. Una Restauración Interior puede llegar a 8 y comienza entre 08:00 y 12:00 para terminar el mismo día.'],['¿Qué nivel necesito?','Si el auto está razonablemente cuidado, Esencial. Si hay manchas difíciles, olores, tapices sucios o uso intensivo, Restauración. Si no sabes, mándanos fotos y te decimos.'],['¿Tengo que quedarme?','No es necesario. Coordinamos contigo la entrega de llaves y te avisamos cuando esté listo.']],ba:1},
- exterior:{pick:'Elige el lavado',tile:'Exterior',menu:'Exterior',h1:'Lavado de autos a domicilio',img:'p-exterior',timg:'t-exterior',alt:'Auto gris oscuro durante el lavado, con la van de FH Detailing al fondo',
+ exterior:{pick:'Elige el lavado',tile:'Exterior',menu:'Exterior',h1:'Lavado exterior de autos a domicilio',img:'p-exterior',timg:'t-exterior',alt:'Auto gris oscuro durante el lavado, con la van de FH Detailing al fondo',
   intro:'Un lavado rápido o uno detallado, por fuera. Llegamos con agua propia: no usamos tu llave.',
   tiers:[
    {name:'Lavado Express',short:'Express',time:'1 h',p:{sedan:15000,suv:18000},img:'c-express',alt:'Camioneta negra recién lavada, con espuma en el piso y la van al fondo',desc:'Lavado rápido por fuera, sin detallado.',
@@ -597,7 +628,7 @@ const P={
    {name:'Lavado detallado exterior',short:'Detallado',time:'1 a 1,5 h',p:{sedan:20000,suv:25000},img:'c-detallado',alt:'Auto durante el lavado detallado, con la van al fondo',desc:'Recupera el brillo y cuida tu pintura del día a día. Ideal cada dos o tres semanas.',hot:1,badge:'El más pedido',
     inc:['Lavado con espuma activa de pH neutro','Carrocería, vidrios y espejos','Llantas tratadas con químicos específicos','Abrillantado de neumáticos']}],
   faq:[['¿Usan el agua de mi casa?','No. Llevamos estanque de agua y energía propios. No conectamos nada a tu casa ni a tu oficina.'],['¿Cada cuánto conviene lavarlo?','El lavado detallado funciona bien como mantención cada dos o tres semanas.']]},
- packs:{pick:'Elige tu pack',tile:'Interior y exterior',menu:'Interior y exterior',h1:'Interior y exterior en una visita',img:'p-packs',timg:'t-packs',alt:'La van de FH Detailing con las puertas abiertas junto a una camioneta',
+ packs:{pick:'Elige tu pack',tile:'Interior y exterior',menu:'Interior y exterior',h1:'Lavado completo de autos a domicilio',img:'p-packs',timg:'t-packs',alt:'La van de FH Detailing con las puertas abiertas junto a una camioneta',
   intro:'El vehículo completo, por dentro y por fuera, con valor de pack.',
   tiers:[
    {name:'Pack Esencial',short:'Esencial',time:'2 h',p:{sedan:45000,suv:55000},o:{sedan:55000,suv:70000},img:'c-pack-esencial',alt:'La van trabajando junto a una camioneta en una calle residencial',desc:'Interior Esencial más lavado exterior.',hot:1,badge:'Precio de pack',
@@ -695,12 +726,21 @@ function catHTML(c,on){
   return `<div class="cat-panel${on?' on':''}" id="cat-${c.id}" role="tabpanel" aria-labelledby="tab-${c.id}"><h3 class="cat-h">${c.name}</h3><div class="menu${c.groups.length===1?' one':''}">${c.groups.map(([k,label])=>{const pg=P[k], thumb=pg.tiers.every(t=>t.img);
     return `<div class="mg"><div class="mg-h"><h4 class="mg-t">${label}</h4><a class="lnk" href="#/${k}">Qué incluye</a></div>${pg.tiers.map((t,i)=>rowHTML(k,pg,t,i,thumb)).join('')}</div>`}).join('')}</div></div>`;
 }
+function offersLD(){
+  const items=[];
+  CATS.forEach(c=>c.groups.forEach(([k])=>{const pg=P[k]; pg.tiers.forEach(t=>{
+    const o={'@type':'Offer',itemOffered:{'@type':'Service',name:t.name,description:t.desc},areaServed:'Antofagasta'};
+    if(t.cot){o.description='A cotizar'} else {const v=pg.veh||'sedan'; o.price=t.p[v]; o.priceCurrency='CLP'; if(!pg.veh) o.description='Auto: '+fmt(t.p.sedan)+'. SUV o camioneta: '+fmt(t.p.suv)+'.'}
+    items.push(o)})}));
+  return {'@context':'https://schema.org','@type':'OfferCatalog','@id':'https://www.fhdetailing.cl/#servicios',name:'Servicios y precios de FH Detailing',itemListElement:items};
+}
 function fillHome(app){
   $('#cats',app).innerHTML=CATS.map((c,i)=>`<button role="tab" id="tab-${c.id}" aria-controls="cat-${c.id}" aria-selected="${i===0}" tabindex="${i===0?0:-1}" data-cat="${c.id}">${c.name}</button>`).join('')+'<span class="cats-ind" aria-hidden="true"></span>';
   $('#menuList',app).innerHTML=CATS.map((c,i)=>catHTML(c,i===0)).join('');
   $('#askFotos',app).href=wa(MSG.fotos);
   $('[data-acc]',app).innerHTML=accHTML(GENERAL_FAQ);
   $$('img[data-img]',app).forEach(i=>i.src=IMG[i.dataset.img]);
+  const ld=document.createElement('script'); ld.type='application/ld+json'; ld.textContent=JSON.stringify(offersLD()); app.appendChild(ld);
 }
 function bindCats(app){
   const bar=$('#cats',app); if(!bar) return;
