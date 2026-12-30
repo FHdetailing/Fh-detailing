@@ -168,7 +168,9 @@ html:not(.js) .cats{display:none}
 .js .cat-panel:not(.on){display:none}
 .cat-panel.in{animation:catin .4s var(--e)}
 @keyframes catin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-.seg-wrap.off{display:none}
+.seg-wrap.off .seg{visibility:hidden}
+.seg-msg{display:none;align-self:center;font-size:14.5px;color:var(--gris)}
+.seg-wrap.off .seg-msg{display:block}
 .row-img{flex:none;width:64px;height:64px;border-radius:12px;overflow:hidden;background:#111}
 .row-img img{width:100%;height:100%;object-fit:cover}
 .row-n{flex:1;min-width:0}
@@ -178,6 +180,77 @@ html:not(.js) .cats{display:none}
 .mg-h .lnk{flex:none;white-space:nowrap}
 @media (min-width:600px){.cats{justify-content:flex-start;gap:10px}.cats button{padding:12px 14px 14px;font-size:16px}.cats button:first-child{padding-left:0}}
 @media (min-width:900px){.row-img{width:72px;height:72px}.menu.one{grid-template-columns:1fr;max-width:760px}}
+
+/* módulo de servicios */
+.svc{display:flex;flex-direction:column;margin-top:26px;padding:4px 18px 18px;border-radius:24px;background:var(--sup);border:1px solid var(--linea)}
+.svc-nav{display:contents}
+.svc .cats{order:1}.svc-body{order:2}.svc .ask{order:3}
+.svc .cats{margin-top:4px}
+.svc .seg-wrap{display:grid;justify-items:start;margin-top:8px;background:linear-gradient(180deg,#0b0b0b 0,#0b0b0b 70%,rgba(11,11,11,0) 100%)}
+.seg button{display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.ico{flex:none;width:30px;height:15px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
+.svc .seg-wrap>*{grid-area:1/1}
+.svc .menu{display:block}
+.svc .mg:first-child{margin-top:18px}
+.svc-i{border-bottom:1px solid var(--linea)}
+.svc-i>.row{border-bottom:0;padding:14px 0}
+.row .chev{margin:0 4px 0 2px}
+.svc-i.open .chev{transform:translateY(2px) rotate(-135deg);border-color:var(--teal)}
+.svc-d{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s var(--e)}
+.svc-d>div{overflow:hidden}
+.svc-i.open .svc-d{grid-template-rows:1fr}
+.svc-dd{display:grid;gap:16px;padding:2px 0 22px}
+.svc-img{border-radius:14px;overflow:hidden;aspect-ratio:4/3;background:#111}
+.svc-img img{width:100%;height:100%;object-fit:cover}
+.svc-desc{font-size:15.5px;color:var(--gris)}
+.svc-tx .chk{margin:12px 0 18px}
+.svc-tx .pill{width:100%}
+@media (min-width:600px){.svc-dd{grid-template-columns:minmax(0,.85fr) 1.15fr;align-items:start;gap:24px}.svc-tx .pill{width:auto}}
+@media (min-width:900px){
+  .svc{display:grid;grid-template-columns:240px minmax(0,1fr);grid-template-rows:minmax(0,1fr);gap:0 40px;height:clamp(540px,calc(100vh - var(--hd) - 150px),700px);padding:30px 18px 30px 32px}
+  .svc-nav{display:flex;flex-direction:column;justify-content:space-between;gap:24px;min-height:0}
+  .svc .ask{margin-top:0;padding:16px;flex-direction:column;align-items:flex-start;font-size:14px}
+  .svc .ask b{font-size:15.5px}
+  .svc-body{min-height:0;overflow-y:auto;padding-right:14px;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.18) transparent}
+  .svc .cats{flex-direction:column;justify-content:flex-start;gap:2px;margin-top:0;border-bottom:0;border-left:1px solid var(--linea2);overflow:visible}
+  .svc .cats button,.svc .cats button:first-child,.svc .cats button:last-of-type{padding:12px 18px;font-size:17px;text-align:left}
+  .svc .cats-ind{left:-2px;top:0;bottom:auto;width:3px;height:0;transition:transform .45s var(--e),height .45s var(--e)}
+  .svc .seg-wrap{position:sticky;top:0;z-index:2;margin-top:0;padding:0 0 10px;background:#0b0b0b}
+  .svc .mg:first-child{margin-top:22px}
+}
+/* cómo reservar */
+.howto{display:inline-flex;align-items:center;gap:9px;margin-top:20px;font-weight:600;font-size:15px;color:var(--teal)}
+.howto::before{content:"?";display:grid;place-items:center;width:21px;height:21px;border-radius:50%;border:1.5px solid currentColor;font-size:12.5px;font-weight:700}
+.how{display:grid;gap:14px;margin:18px 0 22px;counter-reset:p}
+.how li{position:relative;padding-left:46px;font-size:15px;color:var(--gris);counter-increment:p}
+.how li::before{content:counter(p);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--teal-suave);color:var(--teal);font-family:var(--disp);font-style:italic;font-stretch:118%;font-weight:700;font-size:16px}
+.how b{display:block;margin-bottom:2px;font-weight:600;font-size:16.5px;color:var(--blanco)}
+/* galería */
+.gal{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:26px}
+.gal button{aspect-ratio:1/1;border-radius:14px;overflow:hidden;background:#111;cursor:zoom-in}
+.gal img{width:100%;height:100%;object-fit:cover}
+@media (min-width:900px){.gal{grid-template-columns:repeat(4,1fr);gap:14px}}
+.lb{position:fixed;inset:0;z-index:95;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.94);opacity:0;transition:opacity .3s}
+.lb[hidden]{display:none}
+.lb.on{opacity:1}
+.lb-f{display:flex;flex-direction:column;align-items:center;gap:12px;max-width:92vw}
+.lb-f img{max-width:92vw;max-height:78vh;border-radius:12px;object-fit:contain}
+.lb-f figcaption{font-size:14.5px;color:var(--gris);text-align:center}
+.lb-n,.lb-x{position:absolute;width:46px;height:46px;border-radius:50%;background:var(--sup2);display:grid;place-items:center}
+.lb-n::before{content:"";width:10px;height:10px;border-top:2px solid var(--blanco);border-right:2px solid var(--blanco)}
+.lb-p{left:14px;top:50%;margin-top:-23px}.lb-p::before{transform:translateX(2px) rotate(-135deg)}
+.lb-nx{right:14px;top:50%;margin-top:-23px}.lb-nx::before{transform:translateX(-2px) rotate(45deg)}
+.lb-x{top:14px;right:14px}
+.lb-x::before,.lb-x::after{content:"";position:absolute;width:16px;height:2px;background:var(--blanco);transform:rotate(45deg)}
+.lb-x::after{transform:rotate(-45deg)}
+/* acceso a empresas */
+.biz{display:flex;flex-direction:column;gap:16px;padding:22px;border-radius:var(--r);border:1px solid var(--linea2);background:var(--sup);font-size:15.5px;color:var(--gris)}
+.biz b{display:block;margin-bottom:6px;font-family:var(--disp);font-style:italic;font-stretch:125%;font-weight:650;text-transform:uppercase;font-size:21px;line-height:1.1;color:var(--blanco)}
+.biz .pill{align-self:flex-start}
+@media (min-width:900px){.biz{flex-direction:row;align-items:center;justify-content:space-between;padding:28px 32px}.biz .pill{align-self:center}}
+.back{display:inline-flex;align-items:center;gap:10px;margin-top:calc(var(--hd) + 18px);min-height:42px;padding:0 18px 0 14px;border-radius:999px;border:1px solid var(--linea2);font-weight:600;font-size:14.5px}
+.back::before{content:"";width:7px;height:7px;border-left:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg)}
+.bk-sum.two{grid-template-columns:repeat(2,1fr)}
 
 /* lista de precios */
 .menu{margin-top:2px}
@@ -423,12 +496,13 @@ html:not(.js) .cats{display:none}
     <div>
       <h1 class="disp hero-h"><span class="l"><span>Detailing <br class="bm">a domicilio</span></span><span class="l"><span>en Antofagasta</span></span></h1>
       <div class="hero-txt">
-        <p class="hero-p">Lavado y limpieza de autos a domicilio, por dentro y por fuera.</p>
+        <p class="hero-p">Lavado y limpieza de autos a domicilio.</p>
         <div class="hero-cta">
           <a class="pill pill--teal" data-wa="general" href="https://wa.me/56998415265?text=Hola%20FH%20Detailing%2C%20quiero%20reservar%20un%20servicio%20para%20mi%20veh%C3%ADculo." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.41-.08-.13-.28-.2-.57-.35m-5.42 7.4h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89a11.82 11.82 0 0 0-3.48-8.42z"></path></svg> Reservar por WhatsApp</a>
           <a class="pill pill--line" href="#precios">Ver precios</a>
         </div>
         <ul class="trust"><li>Pagas al terminar</li><li>Boleta o factura</li><li>Hasta 48 cuotas</li></ul>
+        <button class="howto" type="button" data-howto="">¿Cómo reservar?</button>
       </div>
     </div>
     <figure class="hero-img">
@@ -442,93 +516,49 @@ html:not(.js) .cats{display:none}
   <span id="servicios" class="anchor" aria-hidden="true"></span>
   <div class="wrap">
     <h2 class="disp h2">Servicios y precios</h2>
-    <p class="sub">IVA incluido. Elige una categoría y toca un servicio para agendarlo.</p>
-    <div class="cats" id="cats" role="tablist" aria-label="Categorías de servicios"><button role="tab" id="tab-limpieza" aria-controls="cat-limpieza" aria-selected="true" tabindex="0" data-cat="limpieza">Limpieza</button><button role="tab" id="tab-proteccion" aria-controls="cat-proteccion" aria-selected="false" tabindex="-1" data-cat="proteccion">Protección</button><button role="tab" id="tab-motos" aria-controls="cat-motos" aria-selected="false" tabindex="-1" data-cat="motos">Motos</button><button role="tab" id="tab-offroad" aria-controls="cat-offroad" aria-selected="false" tabindex="-1" data-cat="offroad">Off Road</button><span class="cats-ind" aria-hidden="true"></span></div>
-    <div class="seg-wrap" id="segWrap"><div class="seg" data-seg="" role="group" aria-label="Tipo de vehículo"><button data-v="sedan" aria-pressed="true">Auto</button><button data-v="suv" aria-pressed="false">SUV o camioneta</button><span class="seg-ind" aria-hidden="true"></span></div></div>
-    <div id="menuList"><div class="cat-panel on" id="cat-limpieza" role="tabpanel" aria-labelledby="tab-limpieza"><h3 class="cat-h">Limpieza</h3><div class="menu"><div class="mg"><div class="mg-h"><h4 class="mg-t">Interior</h4><a class="lnk" href="#/interior">Qué incluye</a></div><button class="row" data-k="interior" data-i="0"><span class="row-img"><img src="assets/img/c-esencial.webp" alt="" loading="lazy"></span><span class="row-n">Interior Esencial<small>2 h</small></span><span class="row-r"><span class="row-p"><span class="num" data-price="" data-k="interior" data-i="0" data-v="35000">$35.000</span></span><span class="row-go" aria-hidden="true"></span></span></button><button class="row" data-k="interior" data-i="1"><span class="row-img"><img src="assets/img/c-restauracion.webp" alt="" loading="lazy"></span><span class="row-n">Restauración Interior<small>Hasta 8 h</small></span><span class="row-r"><span class="row-p"><span class="num" data-price="" data-k="interior" data-i="1" data-v="80000">$80.000</span></span><span class="row-go" aria-hidden="true"></span></span></button></div><div class="mg"><div class="mg-h"><h4 class="mg-t">Exterior</h4><a class="lnk" href="#/exterior">Qué incluye</a></div><button class="row" data-k="exterior" data-i="0"><span class="row-img"><img src="assets/img/c-express.webp" alt="" loading="lazy"></span><span class="row-n">Lavado Express<small>1 h</small></span><span class="row-r"><span class="row-p"><span class="num" data-price="" data-k="exterior" data-i="0" data-v="15000">$15.000</span></span><span class="row-go" aria-hidden="true"></span></span></button><button class="row" data-k="exterior" data-i="1"><span class="row-img"><img src="assets/img/c-detallado.webp" alt="" loading="lazy"></span><span class="row-n">Lavado detallado exterior<small>1 a 1,5 h</small></span><span class="row-r"><span class="row-p"><span class="num" data-price="" data-k="exterior" data-i="1" data-v="20000">$20.000</span></span><span class="row-go" aria-hidden="true"></span></span></button></div><div class="mg"><div class="mg-h"><h4 class="mg-t">Interior y exterior</h4><a class="lnk" href="#/packs">Qué incluye</a></div><button class="row" data-k="packs" data-i="0"><span class="row-img"><img src="assets/img/c-pack-esencial.webp" alt="" loading="lazy"></span><span class="row-n">Pack Esencial<small>2 h</small></span><span class="row-r"><span class="row-p"><span class="num" data-price="" data-k="packs" data-i="0" data-v="45000">$45.000</span><s>$55.000</s></span><span class="row-go" aria-hidden="true"></span></span></button><button class="row" data-k="packs" data-i="1"><span class="row-img"><img src="assets/img/c-pack-restauracion.webp" alt="" loading="lazy"></span><span class="row-n">Pack Restauración<small>7 a 9 h</small></span><span class="row-r"><span class="row-p"><span class="num" data-price="" data-k="packs" data-i="1" data-v="95000">$95.000</span><s>$100.000</s></span><span class="row-go" aria-hidden="true"></span></span></button></div></div></div><div class="cat-panel" id="cat-proteccion" role="tabpanel" aria-labelledby="tab-proteccion"><h3 class="cat-h">Protección</h3><div class="menu one"><div class="mg"><div class="mg-h"><h4 class="mg-t">Cerámico, PPF y mantención</h4><a class="lnk" href="#/proteccion">Qué incluye</a></div><button class="row" data-k="proteccion" data-i="0"><span class="row-img"><img src="assets/img/c-ceramico.webp" alt="" loading="lazy"></span><span class="row-n">Sellado cerámico<small>1 a 2 días</small></span><span class="row-r"><span class="row-p q">A cotizar</span><span class="row-go" aria-hidden="true"></span></span></button><button class="row" data-k="proteccion" data-i="1"><span class="row-img"><img src="assets/img/c-ppf.webp" alt="" loading="lazy"></span><span class="row-n">Protección PPF<small>Según superficie</small></span><span class="row-r"><span class="row-p q">A cotizar</span><span class="row-go" aria-hidden="true"></span></span></button><button class="row" data-k="proteccion" data-i="2"><span class="row-img"><img src="assets/img/c-mantencion.webp" alt="" loading="lazy"></span><span class="row-n">Mantención cerámica<small>1,5 a 2 h</small></span><span class="row-r"><span class="row-p"><span class="num" data-price="" data-k="proteccion" data-i="2" data-v="40000">$40.000</span></span><span class="row-go" aria-hidden="true"></span></span></button></div></div></div><div class="cat-panel" id="cat-motos" role="tabpanel" aria-labelledby="tab-motos"><h3 class="cat-h">Motos</h3><div class="menu one"><div class="mg"><div class="mg-h"><h4 class="mg-t">Pisteras y de ciudad</h4><a class="lnk" href="#/moto">Qué incluye</a></div><button class="row" data-k="moto" data-i="0"><span class="row-img"><img src="assets/img/c-moto-express.webp" alt="" loading="lazy"></span><span class="row-n">Lavado Express moto<small>1 h</small></span><span class="row-r"><span class="row-p"><span class="num" data-price="" data-k="moto" data-i="0" data-v="20000">$20.000</span></span><span class="row-go" aria-hidden="true"></span></span></button><button class="row" data-k="moto" data-i="1"><span class="row-img"><img src="assets/img/c-moto-detallado.webp" alt="" loading="lazy"></span><span class="row-n">Detallado moto pistera<small>2 h</small></span><span class="row-r"><span class="row-p"><span class="num" data-price="" data-k="moto" data-i="1" data-v="35000">$35.000</span></span><span class="row-go" aria-hidden="true"></span></span></button><button class="row" data-k="moto" data-i="2"><span class="row-img"><img src="assets/img/c-moto-sellado.webp" alt="" loading="lazy"></span><span class="row-n">Sellado completo moto<small>Jornada completa</small></span><span class="row-r"><span class="row-p q">A cotizar</span><span class="row-go" aria-hidden="true"></span></span></button></div></div></div><div class="cat-panel" id="cat-offroad" role="tabpanel" aria-labelledby="tab-offroad"><h3 class="cat-h">Off Road</h3><div class="menu one"><div class="mg"><div class="mg-h"><h4 class="mg-t">Cross, ATV y UTV</h4><a class="lnk" href="#/offroad">Qué incluye</a></div><button class="row" data-k="offroad" data-i="0"><span class="row-n">Moto cross<small>2 h</small></span><span class="row-r"><span class="row-p"><span class="num" data-price="" data-k="offroad" data-i="0" data-v="40000">$40.000</span></span><span class="row-go" aria-hidden="true"></span></span></button><button class="row" data-k="offroad" data-i="1"><span class="row-n">ATV o cuatrimoto<small>2 h</small></span><span class="row-r"><span class="row-p"><span class="num" data-price="" data-k="offroad" data-i="1" data-v="50000">$50.000</span></span><span class="row-go" aria-hidden="true"></span></span></button><button class="row" data-k="offroad" data-i="2"><span class="row-n">UTV de 2 plazas<small>3 a 4 h</small></span><span class="row-r"><span class="row-p"><span class="num" data-price="" data-k="offroad" data-i="2" data-v="65000">$65.000</span></span><span class="row-go" aria-hidden="true"></span></span></button><button class="row" data-k="offroad" data-i="3"><span class="row-n">UTV de 4 plazas<small>3 a 4 h</small></span><span class="row-r"><span class="row-p"><span class="num" data-price="" data-k="offroad" data-i="3" data-v="80000">$80.000</span></span><span class="row-go" aria-hidden="true"></span></span></button></div></div></div></div>
-    <a class="ask" id="askFotos" href="https://wa.me/56998415265?text=Hola%20FH%20Detailing%2C%20no%20s%C3%A9%20qu%C3%A9%20servicio%20necesito.%20Les%20env%C3%ADo%20fotos%20de%20mi%20veh%C3%ADculo." target="_blank" rel="noopener"><span><b>¿No sabes qué necesita tu vehículo?</b>Mándanos fotos por WhatsApp y te recomendamos el servicio.</span><span class="row-go" aria-hidden="true"></span></a>
+    <p class="sub">Elige una categoría y toca un servicio para ver qué incluye y agendarlo.</p>
+    <div class="svc">
+      <div class="svc-nav"><div class="cats" id="cats" role="tablist" aria-label="Categorías de servicios"><button role="tab" id="tab-limpieza" aria-controls="cat-limpieza" aria-selected="true" tabindex="0" data-cat="limpieza">Limpieza</button><button role="tab" id="tab-proteccion" aria-controls="cat-proteccion" aria-selected="false" tabindex="-1" data-cat="proteccion">Protección</button><button role="tab" id="tab-motos" aria-controls="cat-motos" aria-selected="false" tabindex="-1" data-cat="motos">Motos y off road</button><span class="cats-ind" aria-hidden="true"></span></div>
+        <a class="ask" id="askFotos" href="https://wa.me/56998415265?text=Hola%20FH%20Detailing%2C%20no%20s%C3%A9%20qu%C3%A9%20servicio%20necesito.%20Les%20env%C3%ADo%20fotos%20de%20mi%20veh%C3%ADculo." target="_blank" rel="noopener"><span><b>¿No sabes qué necesita tu vehículo?</b>Mándanos fotos por WhatsApp y te recomendamos el servicio.</span><span class="row-go" aria-hidden="true"></span></a></div>
+      <div class="svc-body">
+        <div class="seg-wrap" id="segWrap"><div class="seg" data-seg="" role="group" aria-label="Tipo de vehículo"><button data-v="sedan" aria-pressed="true"><svg class="ico" viewBox="0 0 36 18" aria-hidden="true"><path d="M7 14H3.6v-2.6c0-.8.6-1.5 1.4-1.7l4.4-.8 3.7-3.2c.6-.5 1.3-.8 2.1-.8h6.4c.8 0 1.6.3 2.2.9l3.1 3.1 3.9.8c.8.2 1.4.9 1.4 1.7V14h-3.5M12.4 14h10.3"></path><circle cx="9.7" cy="14" r="2.5"></circle><circle cx="25.4" cy="14" r="2.5"></circle></svg>Auto</button><button data-v="suv" aria-pressed="false"><svg class="ico" viewBox="0 0 36 18" aria-hidden="true"><path d="M7.4 14H4.6V5.2c0-.7.5-1.2 1.2-1.2h15.3l2.9 4.6h5.9c.7 0 1.3.6 1.3 1.3V14h-2.6M13.6 14h9.2"></path><path d="M4.6 6.6c-1.5 0-2.6 1.2-2.6 2.6s1.1 2.6 2.6 2.6"></path><path d="M12.6 4v4.6h8.6"></path><circle cx="10.5" cy="14" r="3"></circle><circle cx="25.9" cy="14" r="3"></circle></svg>SUV o camioneta</button><span class="seg-ind" aria-hidden="true"></span></div><p class="seg-msg" id="segMsg" aria-live="polite"></p></div>
+        <div id="menuList"><div class="cat-panel on" id="cat-limpieza" role="tabpanel" aria-labelledby="tab-limpieza"><h3 class="cat-h">Limpieza</h3><div class="menu"><div class="mg"><div class="mg-h"><h4 class="mg-t">Interior</h4></div><div class="svc-i"><button class="row" type="button" aria-expanded="false" data-k="interior" data-i="0"><span class="row-img"><img src="assets/img/p-interior.webp" alt="" loading="lazy"></span><span class="row-n">Interior Esencial<small>1 h</small></span><span class="row-r"><span class="row-p"><span class="num" data-price="" data-k="interior" data-i="0" data-v="35000">$35.000</span></span><i class="chev" aria-hidden="true"></i></span></button><div class="svc-d"><div><div class="svc-dd"><figure class="svc-img"><img src="assets/img/p-interior.webp" alt="Butacas y consola de una camioneta después de la limpieza interior" loading="lazy"></figure><div class="svc-tx"><p class="svc-desc">El servicio base de interior, para un vehículo razonablemente cuidado.</p><ul class="chk"><li>Aspirado completo de asientos, alfombras y maletero</li><li>Tablero, consola y molduras</li><li>Paneles de puerta por dentro</li><li>Vidrios interiores sin marcas</li><li>Polvo fuera de rejillas, ranuras y costuras</li><li class="n">Limpieza de butacas y tapices</li><li class="n">Hidratación de plásticos</li><li class="n">Manchas difíciles y olores</li></ul><button class="pill pill--teal" type="button" data-book="" data-k="interior" data-i="0"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.41-.08-.13-.28-.2-.57-.35m-5.42 7.4h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89a11.82 11.82 0 0 0-3.48-8.42z"></path></svg> Agendar este servicio</button></div></div></div></div></div><div class="svc-i"><button class="row" type="button" aria-expanded="false" data-k="interior" data-i="1"><span class="row-img"><img src="assets/img/c-esencial.webp" alt="" loading="lazy"></span><span class="row-n">Restauración Interior<small>Hasta 8 h</small></span><span class="row-r"><span class="row-p"><span class="num" data-price="" data-k="interior" data-i="1" data-v="80000">$80.000</span></span><i class="chev" aria-hidden="true"></i></span></button><div class="svc-d"><div><div class="svc-dd"><figure class="svc-img"><img src="assets/img/c-esencial.webp" alt="Restauración interior: butaca delantera retirada para limpiar a fondo el tapiz del piso" loading="lazy"></figure><div class="svc-tx"><p class="svc-desc">Cuando el vehículo necesita un reset: uso intensivo, un traspaso o un olor que no se va.</p><ul class="chk"><li>Todo lo del Interior Esencial</li><li>Butacas y tapices con extracción</li><li>Hidratación de plásticos y molduras</li><li>Manchas difíciles y zonas saturadas</li><li>Rieles, costuras y bajo asientos</li><li>Neutralización de olores en tapiz y ventilación</li><li>Limpieza de techo</li></ul><p class="tier-note">Comienza entre 08:00 y 12:00 para terminar el mismo día.</p><button class="pill pill--teal" type="button" data-book="" data-k="interior" data-i="1"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.41-.08-.13-.28-.2-.57-.35m-5.42 7.4h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89a11.82 11.82 0 0 0-3.48-8.42z"></path></svg> Agendar este servicio</button></div></div></div></div></div></div><div class="mg"><div class="mg-h"><h4 class="mg-t">Exterior</h4></div><div class="svc-i"><button class="row" type="button" aria-expanded="false" data-k="exterior" data-i="0"><span class="row-img"><img src="assets/img/c-express.webp" alt="" loading="lazy"></span><span class="row-n">Lavado detallado exterior<small>1 a 1,5 h</small></span><span class="row-r"><span class="row-p"><span class="num" data-price="" data-k="exterior" data-i="0" data-v="20000">$20.000</span></span><i class="chev" aria-hidden="true"></i></span></button><div class="svc-d"><div><div class="svc-dd"><figure class="svc-img"><img src="assets/img/c-express.webp" alt="Camioneta negra con espuma durante el lavado detallado exterior, con la van de FH Detailing al fondo" loading="lazy"></figure><div class="svc-tx"><p class="svc-desc">Recupera el brillo y cuida tu pintura del día a día. Ideal cada dos o tres semanas.</p><ul class="chk"><li>Lavado con espuma activa de pH neutro</li><li>Carrocería, vidrios y espejos</li><li>Llantas tratadas con químicos específicos</li><li>Abrillantado de neumáticos</li></ul><button class="pill pill--teal" type="button" data-book="" data-k="exterior" data-i="0"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.41-.08-.13-.28-.2-.57-.35m-5.42 7.4h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89a11.82 11.82 0 0 0-3.48-8.42z"></path></svg> Agendar este servicio</button></div></div></div></div></div></div><div class="mg"><div class="mg-h"><h4 class="mg-t">Interior y exterior</h4></div><div class="svc-i"><button class="row" type="button" aria-expanded="false" data-k="packs" data-i="0"><span class="row-img"><img src="assets/img/c-pack-esencial.webp" alt="" loading="lazy"></span><span class="row-n">Pack Esencial<small>2 h</small></span><span class="row-r"><span class="row-p"><span class="num" data-price="" data-k="packs" data-i="0" data-v="35000">$35.000</span></span><i class="chev" aria-hidden="true"></i></span></button><div class="svc-d"><div><div class="svc-dd"><figure class="svc-img"><img src="assets/img/c-pack-esencial.webp" alt="La van trabajando junto a una camioneta en una calle residencial" loading="lazy"></figure><div class="svc-tx"><p class="svc-desc">Interior Esencial más lavado exterior.</p><ul class="chk"><li>Interior: aspirado, superficies, plásticos, puertas y vidrios</li><li>Exterior: pintura, llantas y neumáticos</li><li>Todo en una sola visita</li></ul><button class="pill pill--teal" type="button" data-book="" data-k="packs" data-i="0"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.41-.08-.13-.28-.2-.57-.35m-5.42 7.4h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89a11.82 11.82 0 0 0-3.48-8.42z"></path></svg> Agendar este servicio</button></div></div></div></div></div><div class="svc-i"><button class="row" type="button" aria-expanded="false" data-k="packs" data-i="1"><span class="row-img"><img src="assets/img/c-pack-restauracion.webp" alt="" loading="lazy"></span><span class="row-n">Pack Restauración<small>7 a 9 h</small></span><span class="row-r"><span class="row-p"><span class="num" data-price="" data-k="packs" data-i="1" data-v="95000">$95.000</span></span><i class="chev" aria-hidden="true"></i></span></button><div class="svc-d"><div><div class="svc-dd"><figure class="svc-img"><img src="assets/img/c-pack-restauracion.webp" alt="La van trabajando junto a un 4x4 blanco frente a un edificio" loading="lazy"></figure><div class="svc-tx"><p class="svc-desc">Restauración Interior más lavado exterior.</p><ul class="chk"><li>Todo el Interior Esencial</li><li>Butacas y tapices con extracción</li><li>Manchas difíciles y neutralización de olores</li><li>Rieles, costuras y bajo asientos</li><li>Exterior: pintura, llantas y neumáticos</li></ul><p class="tier-note">Comienza entre 08:00 y 12:00 para terminar el mismo día.</p><button class="pill pill--teal" type="button" data-book="" data-k="packs" data-i="1"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.41-.08-.13-.28-.2-.57-.35m-5.42 7.4h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89a11.82 11.82 0 0 0-3.48-8.42z"></path></svg> Agendar este servicio</button></div></div></div></div></div></div></div></div><div class="cat-panel" id="cat-proteccion" role="tabpanel" aria-labelledby="tab-proteccion"><h3 class="cat-h">Protección</h3><div class="menu"><div class="mg"><div class="mg-h"><h4 class="mg-t">Sellado cerámico y PPF</h4></div><div class="svc-i"><button class="row" type="button" aria-expanded="false" data-k="proteccion" data-i="0"><span class="row-img"><img src="assets/img/c-ceramico.webp" alt="" loading="lazy"></span><span class="row-n">Sellado cerámico<small>1 a 2 días</small></span><span class="row-r"><span class="row-p q">A cotizar</span><i class="chev" aria-hidden="true"></i></span></button><div class="svc-d"><div><div class="svc-dd"><figure class="svc-img"><img src="assets/img/c-ceramico.webp" alt="SUV azul con cinta de protección, lista para la corrección de pintura" loading="lazy"></figure><div class="svc-tx"><p class="svc-desc">Protección de hasta 3 años.</p><ul class="chk"><li>Descontaminación química y mecánica de la pintura</li><li>Pulido de 3 pasos: corrección, refinado y abrillantado</li><li>Eliminación de rayas superficiales y marcas de lavadero</li><li>Sellado cerámico de grado profesional</li><li>Interior Esencial sin costo, sujeto a evaluación</li></ul><button class="pill pill--teal" type="button" data-book="" data-k="proteccion" data-i="0"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.41-.08-.13-.28-.2-.57-.35m-5.42 7.4h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89a11.82 11.82 0 0 0-3.48-8.42z"></path></svg> Quiero cotizar un tratamiento cerámico</button></div></div></div></div></div><div class="svc-i"><button class="row" type="button" aria-expanded="false" data-k="proteccion" data-i="1"><span class="row-img"><img src="assets/img/c-ppf.webp" alt="" loading="lazy"></span><span class="row-n">Protección PPF<small>Según superficie</small></span><span class="row-r"><span class="row-p q">A cotizar</span><i class="chev" aria-hidden="true"></i></span></button><div class="svc-d"><div><div class="svc-dd"><figure class="svc-img"><img src="assets/img/c-ppf.webp" alt="Pantalla multimedia y tablero de una camioneta" loading="lazy"></figure><div class="svc-tx"><p class="svc-desc">Lámina transparente para lo que se raya con mirarlo.</p><ul class="chk"><li>Paneles negro piano exteriores: pilares, molduras y aplicaciones</li><li>Paneles negro piano interiores: consola y marcos</li><li>Pantalla multimedia, con corte a medida y sensibilidad táctil intacta</li></ul><button class="pill pill--teal" type="button" data-book="" data-k="proteccion" data-i="1"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.41-.08-.13-.28-.2-.57-.35m-5.42 7.4h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89a11.82 11.82 0 0 0-3.48-8.42z"></path></svg> Quiero cotizar este servicio</button></div></div></div></div></div><div class="svc-i"><button class="row" type="button" aria-expanded="false" data-k="proteccion" data-i="2"><span class="row-img"><img src="assets/img/c-moto-sellado.webp" alt="" loading="lazy"></span><span class="row-n">Sellado completo moto<small>Jornada completa</small></span><span class="row-r"><span class="row-p q">A cotizar</span><i class="chev" aria-hidden="true"></i></span></button><div class="svc-d"><div><div class="svc-dd"><figure class="svc-img"><img src="assets/img/c-moto-sellado.webp" alt="Manillar y carenado de una moto deportiva" loading="lazy"></figure><div class="svc-tx"><p class="svc-desc">La suciedad deja de adherirse y cada lavado posterior toma la mitad del tiempo.</p><ul class="chk"><li>Carenado y plásticos</li><li>Micas</li><li>Mangueras</li><li>Llantas</li></ul><button class="pill pill--teal" type="button" data-book="" data-k="proteccion" data-i="2"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.41-.08-.13-.28-.2-.57-.35m-5.42 7.4h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89a11.82 11.82 0 0 0-3.48-8.42z"></path></svg> Quiero cotizar un tratamiento cerámico</button></div></div></div></div></div></div></div></div><div class="cat-panel" id="cat-motos" role="tabpanel" aria-labelledby="tab-motos"><h3 class="cat-h">Motos y off road</h3><div class="menu"><div class="mg"><div class="mg-h"><h4 class="mg-t">Motos de calle</h4></div><div class="svc-i"><button class="row" type="button" aria-expanded="false" data-k="moto" data-i="0"><span class="row-img"><img src="assets/img/c-moto-express.webp" alt="" loading="lazy"></span><span class="row-n">Lavado express moto<small>1 h</small></span><span class="row-r"><span class="row-p"><span class="num" data-price="" data-k="moto" data-i="0" data-v="10000">$10.000</span></span><i class="chev" aria-hidden="true"></i></span></button><div class="svc-d"><div><div class="svc-dd"><figure class="svc-img"><img src="assets/img/c-moto-express.webp" alt="Moto deportiva amarilla en un taller" loading="lazy"></figure><div class="svc-tx"><p class="svc-desc">Espuma, enjuague y secado. Rápido y a buen precio, para el día a día.</p><ul class="chk"><li>Espuma</li><li>Enjuague</li><li>Secado</li></ul><button class="pill pill--teal" type="button" data-book="" data-k="moto" data-i="0"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.41-.08-.13-.28-.2-.57-.35m-5.42 7.4h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89a11.82 11.82 0 0 0-3.48-8.42z"></path></svg> Agendar este servicio</button></div></div></div></div></div></div><div class="mg"><div class="mg-h"><h4 class="mg-t">Cross, ATV y UTV</h4></div><div class="svc-i"><button class="row" type="button" aria-expanded="false" data-k="offroad" data-i="0"><span class="row-n">Moto cross<small>2 h</small></span><span class="row-r"><span class="row-p"><span class="num" data-price="" data-k="offroad" data-i="0" data-v="20000">$20.000</span></span><i class="chev" aria-hidden="true"></i></span></button><div class="svc-d"><div><div class="svc-dd"><div class="svc-tx"><p class="svc-desc">Lavado completo para motos de enduro y cross.</p><ul class="chk"><li>Prelavado</li><li>Enjuague</li><li>Lavado de contacto</li><li>Enjuague final</li><li>Limpieza de llantas y neumáticos</li></ul><button class="pill pill--teal" type="button" data-book="" data-k="offroad" data-i="0"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.41-.08-.13-.28-.2-.57-.35m-5.42 7.4h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89a11.82 11.82 0 0 0-3.48-8.42z"></path></svg> Agendar este servicio</button></div></div></div></div></div><div class="svc-i"><button class="row" type="button" aria-expanded="false" data-k="offroad" data-i="1"><span class="row-n">ATV o cuatrimoto<small>2 h</small></span><span class="row-r"><span class="row-p"><span class="num" data-price="" data-k="offroad" data-i="1" data-v="25000">$25.000</span></span><i class="chev" aria-hidden="true"></i></span></button><div class="svc-d"><div><div class="svc-dd"><div class="svc-tx"><p class="svc-desc">Lavado completo de cuatrimoto.</p><ul class="chk"><li>Prelavado</li><li>Enjuague</li><li>Lavado de contacto</li><li>Enjuague final</li><li>Limpieza de llantas y neumáticos</li></ul><button class="pill pill--teal" type="button" data-book="" data-k="offroad" data-i="1"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.41-.08-.13-.28-.2-.57-.35m-5.42 7.4h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89a11.82 11.82 0 0 0-3.48-8.42z"></path></svg> Agendar este servicio</button></div></div></div></div></div><div class="svc-i"><button class="row" type="button" aria-expanded="false" data-k="offroad" data-i="2"><span class="row-n">UTV de 2 plazas<small>3 a 4 h</small></span><span class="row-r"><span class="row-p"><span class="num" data-price="" data-k="offroad" data-i="2" data-v="45000">$45.000</span></span><i class="chev" aria-hidden="true"></i></span></button><div class="svc-d"><div><div class="svc-dd"><div class="svc-tx"><p class="svc-desc">Lavado completo, con interior y jaula.</p><ul class="chk"><li>Todo el lavado de moto cross y ATV</li><li>Interior y jaula</li></ul><button class="pill pill--teal" type="button" data-book="" data-k="offroad" data-i="2"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.41-.08-.13-.28-.2-.57-.35m-5.42 7.4h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89a11.82 11.82 0 0 0-3.48-8.42z"></path></svg> Agendar este servicio</button></div></div></div></div></div><div class="svc-i"><button class="row" type="button" aria-expanded="false" data-k="offroad" data-i="3"><span class="row-n">UTV de 4 plazas<small>3 a 4 h</small></span><span class="row-r"><span class="row-p"><span class="num" data-price="" data-k="offroad" data-i="3" data-v="55000">$55.000</span></span><i class="chev" aria-hidden="true"></i></span></button><div class="svc-d"><div><div class="svc-dd"><div class="svc-tx"><p class="svc-desc">Suma la segunda corrida de butacas.</p><ul class="chk"><li>Todo lo del UTV de 2 plazas</li><li>Segunda corrida de butacas</li></ul><button class="pill pill--teal" type="button" data-book="" data-k="offroad" data-i="3"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.41-.08-.13-.28-.2-.57-.35m-5.42 7.4h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89a11.82 11.82 0 0 0-3.48-8.42z"></path></svg> Agendar este servicio</button></div></div></div></div></div></div></div></div></div>
+      </div>
+    </div>
     <p class="menu-note">Vehículos fuera de estándar, como furgones, se cotizan aparte.</p>
   </div>
 </section>
 
 <section class="sec" id="a-domicilio" style="padding-top:0">
-  <div class="wrap dom-grid">
-    <div>
-      <h2 class="disp h2">Lavado de autos a domicilio en Antofagasta</h2>
-      <div class="dom-txt">
-        <p>Lavamos y limpiamos tu auto donde esté: en tu casa, en la oficina o en el estacionamiento de tu edificio. Llegamos en una van con agua y energía propias, así que no necesitas llave de agua ni enchufe.</p>
-        <p>Eso es el detailing: un lavado y una limpieza a fondo, hechos a mano y con productos profesionales. Puedes pedir solo el exterior, solo el interior y el tapiz, o las dos cosas en un pack, para autos, SUV y camionetas en toda la comuna de Antofagasta.</p>
-      </div>
-    </div>
-    <ul class="kw">
-      <li><a href="#/exterior">Lavado exterior a domicilio<span class="row-go" aria-hidden="true"></span></a></li>
-      <li><a href="#/interior">Limpieza interior y de tapiz<span class="row-go" aria-hidden="true"></span></a></li>
-      <li><a href="#/packs">Lavado completo, por dentro y por fuera<span class="row-go" aria-hidden="true"></span></a></li>
-      <li><a href="#/moto">Lavado de motos a domicilio<span class="row-go" aria-hidden="true"></span></a></li>
-      <li><a href="#/offroad">Lavado de moto cross, ATV y UTV<span class="row-go" aria-hidden="true"></span></a></li>
-      <li><a href="#/empresas">Lavado de flotas para empresas<span class="row-go" aria-hidden="true"></span></a></li>
-    </ul>
-  </div>
-</section>
-
-<section class="sec" id="unidad" style="padding-top:0">
-  <div class="wrap uni-grid">
-    <figure class="uni-img"><img loading="lazy" src="assets/img/van-unidad.webp" alt="La van de FH Detailing de noche con las dos puertas traseras abiertas y el equipo a la vista"></figure>
-    <div>
-      <h2 class="disp h2">Todo viene en la van</h2>
-      <p class="sub">Una unidad equipada para trabajar sola. No conectamos nada a tu casa ni usamos tu llave de agua.</p>
-      <dl class="spec">
-        <div><dt>Vehículo</dt><dd>VW Transporter T6</dd></div>
-        <div><dt>Agua</dt><dd>Estanque propio</dd></div>
-        <div><dt>Energía</dt><dd>Generador inverter silencioso, 64 dB</dd></div>
-        <div><dt>Equipo</dt><dd>Productos y herramientas profesionales</dd></div>
-        <div><dt>Cobertura</dt><dd>Toda la comuna de Antofagasta</dd></div>
-      </dl>
-    </div>
-  </div>
-</section>
-
-<section class="sec" id="resultados" style="padding-top:0">
-  <div class="wrap res-grid">
-    <div>
-      <h2 class="disp h2">Antes y después</h2>
-      <p class="sub">El mismo asiento trasero, antes y después de pasar por nuestras manos. Arrastra la línea para comparar.</p>
-    </div>
-    <div class="ba" data-ba="" style="--x: 50;">
-      <img loading="lazy" src="assets/img/antes.webp" alt="Asiento trasero antes del servicio, con polvo y restos">
-      <div class="ba-b"><img loading="lazy" src="assets/img/despues.webp" alt="El mismo asiento trasero después del servicio, limpio"></div>
-      <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line x1="61" y1="0" x2="39" y2="100" stroke="#00BFC6" stroke-width="2" vector-effect="non-scaling-stroke"></line></svg>
-      <span class="ba-knob" aria-hidden="true"></span>
-      <span class="ba-tag l" aria-hidden="true">Antes</span><span class="ba-tag r" aria-hidden="true">Después</span>
-      <label class="sr">Comparar antes y después<input type="range" min="0" max="100" value="50"></label>
-    </div>
-  </div>
-</section>
-
-<section class="sec" id="reservar" style="padding-top:0">
   <div class="wrap">
-    <h2 class="disp h2">Así reservas</h2>
-    <ol class="steps">
-      <li class="step"><span class="step-n">01</span><h3>Elige el servicio</h3><p>Mira qué incluye y el valor para tu tipo de vehículo.</p></li>
-      <li class="step"><span class="step-n">02</span><h3>Escríbenos por WhatsApp</h3><p>El mensaje va armado con el servicio y el valor. Solo agregas marca, modelo y cuándo te acomoda.</p></li>
-      <li class="step"><span class="step-n">03</span><h3>Llegamos y trabajamos</h3><p>Con agua y energía propias. Pagas al terminar, cuando ya revisaste el resultado.</p></li>
-    </ol>
+    <h2 class="disp h2">Lavado de autos a domicilio en Antofagasta</h2>
+    <div class="dom-txt">
+      <p>Lavamos y limpiamos tu auto donde esté: en tu casa, en la oficina o en el estacionamiento de tu edificio. Llegamos en una van con agua y energía propias, así que no necesitas llave de agua ni enchufe.</p>
+      <p>Eso es el detailing: un lavado y una limpieza a fondo, hechos a mano y con productos profesionales. Puedes pedir solo el exterior, solo el interior y el tapiz, o las dos cosas en un pack, para autos, SUV y camionetas en toda la comuna de Antofagasta.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="trabajos" style="padding-top:0">
+  <div class="wrap">
+    <h2 class="disp h2">Trabajos recientes</h2>
+    <p class="sub">Fotos de servicios hechos en Antofagasta. Toca una para verla completa.</p>
+    <div class="gal">
+      <button type="button" data-gal="0"><img loading="lazy" src="assets/img/c-express.webp" alt="Camioneta con espuma durante el lavado exterior, con la van de FH Detailing al fondo"></button>
+      <button type="button" data-gal="1"><img loading="lazy" src="assets/img/c-esencial.webp" alt="Restauración interior: butaca delantera retirada y piso limpio"></button>
+      <button type="button" data-gal="2"><img loading="lazy" src="assets/img/p-exterior.webp" alt="Auto oscuro durante el lavado exterior a domicilio"></button>
+      <button type="button" data-gal="3"><img loading="lazy" src="assets/img/p-interior.webp" alt="Butacas y consola de una camioneta después de la limpieza interior"></button>
+      <button type="button" data-gal="4"><img loading="lazy" src="assets/img/despues.webp" alt="Asiento trasero después de la limpieza interior"></button>
+      <button type="button" data-gal="5"><img loading="lazy" src="assets/img/p-offroad.webp" alt="Cuatrimoto con espuma durante el lavado"></button>
+      <button type="button" data-gal="6"><img loading="lazy" src="assets/img/c-pack-restauracion.webp" alt="La van de FH Detailing trabajando junto a un 4x4 blanco"></button>
+      <button type="button" data-gal="7"><img loading="lazy" src="assets/img/van-unidad.webp" alt="La van de FH Detailing con su equipo, de noche"></button>
+    </div>
   </div>
 </section>
 
 <section class="sec" id="empresas" style="padding-top:0">
   <div class="wrap">
-    <div class="emp">
-      <img data-img="p-empresas" alt="La van de FH Detailing junto a una camioneta de flota, frente a un edificio de oficinas" loading="lazy" src="assets/img/p-empresas.webp">
-      <div class="emp-b">
-        <h2 class="disp h2">¿Tienes una flota?</h2>
-        <p>Mantenemos tus vehículos listos sin sacarlos de tu operación: plan mensual con valor cerrado, un solo contacto y factura electrónica.</p>
-        <div class="hero-cta">
-          <a class="pill pill--teal" data-wa="empresa" href="https://wa.me/56998415265?text=Hola%20FH%20Detailing%2C%20represento%20a%20una%20empresa%20y%20quiero%20una%20propuesta%20para%20nuestra%20flota%20de%20veh%C3%ADculos." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.41-.08-.13-.28-.2-.57-.35m-5.42 7.4h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89a11.82 11.82 0 0 0-3.48-8.42z"></path></svg> Cotizar para mi empresa</a>
-          <a class="pill pill--line" href="#/empresas">Cómo trabajamos</a>
-        </div>
-      </div>
-    </div>
+    <a class="biz" href="#/empresas"><span><b>¿Tienes una flota o maquinaria?</b>Servicio para empresas, con plan mensual, factura y un solo contacto.</span><span class="pill pill--line pill--sm">Ver servicio para empresas</span></a>
   </div>
 </section>
 
@@ -549,7 +579,7 @@ html:not(.js) .cats{display:none}
     </div>
   </div>
 </section>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"OfferCatalog","@id":"https://www.fhdetailing.cl/#servicios","name":"Servicios y precios de FH Detailing","itemListElement":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"Interior Esencial","description":"El servicio base de interior, para un vehículo razonablemente cuidado."},"areaServed":"Antofagasta","price":35000,"priceCurrency":"CLP","description":"Auto: $35.000. SUV o camioneta: $45.000."},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Restauración Interior","description":"Cuando el vehículo necesita un reset: uso intensivo, un traspaso o un olor que no se va."},"areaServed":"Antofagasta","price":80000,"priceCurrency":"CLP","description":"Auto: $80.000. SUV o camioneta: $95.000."},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Lavado Express","description":"Lavado rápido por fuera, sin detallado."},"areaServed":"Antofagasta","price":15000,"priceCurrency":"CLP","description":"Auto: $15.000. SUV o camioneta: $18.000."},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Lavado detallado exterior","description":"Recupera el brillo y cuida tu pintura del día a día. Ideal cada dos o tres semanas."},"areaServed":"Antofagasta","price":20000,"priceCurrency":"CLP","description":"Auto: $20.000. SUV o camioneta: $25.000."},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Pack Esencial","description":"Interior Esencial más lavado exterior."},"areaServed":"Antofagasta","price":45000,"priceCurrency":"CLP","description":"Auto: $45.000. SUV o camioneta: $55.000."},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Pack Restauración","description":"Restauración Interior más lavado exterior."},"areaServed":"Antofagasta","price":95000,"priceCurrency":"CLP","description":"Auto: $95.000. SUV o camioneta: $110.000."},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Sellado cerámico","description":"Protección de hasta 3 años."},"areaServed":"Antofagasta","description":"A cotizar"},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Protección PPF","description":"Lámina transparente para lo que se raya con mirarlo."},"areaServed":"Antofagasta","description":"A cotizar"},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Mantención cerámica","description":"Exclusivo para vehículos con tratamiento cerámico vigente."},"areaServed":"Antofagasta","price":40000,"priceCurrency":"CLP","description":"Auto: $40.000. SUV o camioneta: $50.000."},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Lavado Express moto","description":"Lavado rápido por fuera, sin detallado."},"areaServed":"Antofagasta","price":20000,"priceCurrency":"CLP"},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Detallado moto pistera","description":"Lavado y detallado completo, como mantención de uso urbano."},"areaServed":"Antofagasta","price":35000,"priceCurrency":"CLP"},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Sellado completo moto","description":"La suciedad deja de adherirse y cada lavado posterior toma la mitad del tiempo."},"areaServed":"Antofagasta","description":"A cotizar"},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Moto cross","description":"Para motos de enduro y cross."},"areaServed":"Antofagasta","price":40000,"priceCurrency":"CLP"},{"@type":"Offer","itemOffered":{"@type":"Service","name":"ATV o cuatrimoto","description":"Plásticos, neumáticos y chasis expuesto."},"areaServed":"Antofagasta","price":50000,"priceCurrency":"CLP"},{"@type":"Offer","itemOffered":{"@type":"Service","name":"UTV de 2 plazas","description":"Interior, exterior y jaula."},"areaServed":"Antofagasta","price":65000,"priceCurrency":"CLP"},{"@type":"Offer","itemOffered":{"@type":"Service","name":"UTV de 4 plazas","description":"Suma la segunda corrida de butacas."},"areaServed":"Antofagasta","price":80000,"priceCurrency":"CLP"}]}</script></main>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"OfferCatalog","@id":"https://www.fhdetailing.cl/#servicios","name":"Servicios y precios de FH Detailing","itemListElement":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"Interior Esencial","description":"El servicio base de interior, para un vehículo razonablemente cuidado."},"areaServed":"Antofagasta","price":35000,"priceCurrency":"CLP","description":"Auto: $35.000. SUV o camioneta: $45.000."},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Restauración Interior","description":"Cuando el vehículo necesita un reset: uso intensivo, un traspaso o un olor que no se va."},"areaServed":"Antofagasta","price":80000,"priceCurrency":"CLP","description":"Auto: $80.000. SUV o camioneta: $95.000."},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Lavado detallado exterior","description":"Recupera el brillo y cuida tu pintura del día a día. Ideal cada dos o tres semanas."},"areaServed":"Antofagasta","price":20000,"priceCurrency":"CLP","description":"Auto: $20.000. SUV o camioneta: $25.000."},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Pack Esencial","description":"Interior Esencial más lavado exterior."},"areaServed":"Antofagasta","price":35000,"priceCurrency":"CLP","description":"Auto: $35.000. SUV o camioneta: $40.000."},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Pack Restauración","description":"Restauración Interior más lavado exterior."},"areaServed":"Antofagasta","price":95000,"priceCurrency":"CLP","description":"Auto: $95.000. SUV o camioneta: $110.000."},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Sellado cerámico","description":"Protección de hasta 3 años."},"areaServed":"Antofagasta","description":"A cotizar"},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Protección PPF","description":"Lámina transparente para lo que se raya con mirarlo."},"areaServed":"Antofagasta","description":"A cotizar"},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Sellado completo moto","description":"La suciedad deja de adherirse y cada lavado posterior toma la mitad del tiempo."},"areaServed":"Antofagasta","description":"A cotizar"},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Lavado express moto","description":"Espuma, enjuague y secado. Rápido y a buen precio, para el día a día."},"areaServed":"Antofagasta","price":10000,"priceCurrency":"CLP"},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Moto cross","description":"Lavado completo para motos de enduro y cross."},"areaServed":"Antofagasta","price":20000,"priceCurrency":"CLP"},{"@type":"Offer","itemOffered":{"@type":"Service","name":"ATV o cuatrimoto","description":"Lavado completo de cuatrimoto."},"areaServed":"Antofagasta","price":25000,"priceCurrency":"CLP"},{"@type":"Offer","itemOffered":{"@type":"Service","name":"UTV de 2 plazas","description":"Lavado completo, con interior y jaula."},"areaServed":"Antofagasta","price":45000,"priceCurrency":"CLP"},{"@type":"Offer","itemOffered":{"@type":"Service","name":"UTV de 4 plazas","description":"Suma la segunda corrida de butacas."},"areaServed":"Antofagasta","price":55000,"priceCurrency":"CLP"}]}</script></main>
 
 
 <footer class="ft">
@@ -595,6 +625,28 @@ html:not(.js) .cats{display:none}
   </div>
 </div>
 
+<div class="bk" id="howto" role="dialog" aria-modal="true" aria-labelledby="howtoT" hidden>
+  <div class="bk-scrim" data-x></div>
+  <div class="bk-panel" tabindex="-1">
+    <div class="bk-grab" aria-hidden="true"></div>
+    <h3 class="disp bk-t" id="howtoT">Así reservas</h3>
+    <ol class="how">
+      <li><b>Elige el servicio</b>Mira qué incluye y el valor para tu tipo de vehículo.</li>
+      <li><b>Escríbenos por WhatsApp</b>El mensaje va armado con el servicio y el valor. Solo agregas marca, modelo y cuándo te acomoda.</li>
+      <li><b>Llegamos y trabajamos</b>Con agua y energía propias. Pagas al terminar, cuando ya revisaste el resultado.</li>
+    </ol>
+    <a class="pill pill--teal pill--full" data-wa="general" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.41-.08-.13-.28-.2-.57-.35m-5.42 7.4h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89a11.82 11.82 0 0 0-3.48-8.42z"/></svg> Reservar por WhatsApp</a>
+    <button class="bk-x" data-x aria-label="Cerrar"></button>
+  </div>
+</div>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Trabajos recientes" hidden>
+  <figure class="lb-f"><img id="lbImg" alt=""><figcaption id="lbCap"></figcaption></figure>
+  <button class="lb-n lb-p" type="button" data-lb="-1" aria-label="Foto anterior"></button>
+  <button class="lb-n lb-nx" type="button" data-lb="1" aria-label="Foto siguiente"></button>
+  <button class="lb-x" type="button" data-lbx aria-label="Cerrar"></button>
+</div>
+
 <script>
 (()=>{
 const $=(s,c=document)=>c.querySelector(s), $$=(s,c=document)=>[...c.querySelectorAll(s)];
@@ -615,25 +667,23 @@ const P={
  interior:{tile:'Interior',menu:'Interior',h1:'Limpieza interior de autos a domicilio',img:'p-interior',timg:'t-interior',alt:'Butacas de cuero y consola de una camioneta después de la limpieza interior',
   intro:'Dos niveles según cómo esté tu vehículo: Esencial para mantenerlo limpio y Restauración cuando necesita volver a cero. Lo hacemos en tu casa u oficina.',
   tiers:[
-   {name:'Interior Esencial',short:'Esencial',time:'2 h',p:{sedan:35000,suv:45000},img:'c-esencial',alt:'Tablero, consola y alfombras de un sedán después de la limpieza',desc:'El servicio base de interior, para un vehículo razonablemente cuidado.',
+   {name:'Interior Esencial',short:'Esencial',time:'1 h',p:{sedan:35000,suv:45000},img:'p-interior',alt:'Butacas y consola de una camioneta después de la limpieza interior',desc:'El servicio base de interior, para un vehículo razonablemente cuidado.',
     inc:['Aspirado completo de asientos, alfombras y maletero','Tablero, consola y molduras','Paneles de puerta por dentro','Vidrios interiores sin marcas','Polvo fuera de rejillas, ranuras y costuras'],exc:['Limpieza de butacas y tapices','Hidratación de plásticos','Manchas difíciles y olores']},
-   {name:'Restauración Interior',short:'Restauración',time:'Hasta 8 h',p:{sedan:80000,suv:95000},img:'c-restauracion',alt:'Asiento trasero antes y después de una restauración interior',desc:'Cuando el vehículo necesita un reset: uso intensivo, un traspaso o un olor que no se va.',hot:1,badge:'Más completo',
+   {name:'Restauración Interior',short:'Restauración',time:'Hasta 8 h',p:{sedan:80000,suv:95000},img:'c-esencial',alt:'Restauración interior: butaca delantera retirada para limpiar a fondo el tapiz del piso',desc:'Cuando el vehículo necesita un reset: uso intensivo, un traspaso o un olor que no se va.',hot:1,badge:'Más completo',
     inc:['Todo lo del Interior Esencial','Butacas y tapices con extracción','Hidratación de plásticos y molduras','Manchas difíciles y zonas saturadas','Rieles, costuras y bajo asientos','Neutralización de olores en tapiz y ventilación','Limpieza de techo'],note:'Comienza entre 08:00 y 12:00 para terminar el mismo día.'}],
-  faq:[['¿Cuánto demora?','Interior Esencial toma unas 2 horas. Una Restauración Interior puede llegar a 8 y comienza entre 08:00 y 12:00 para terminar el mismo día.'],['¿Qué nivel necesito?','Si el auto está razonablemente cuidado, Esencial. Si hay manchas difíciles, olores, tapices sucios o uso intensivo, Restauración. Si no sabes, mándanos fotos y te decimos.'],['¿Tengo que quedarme?','No es necesario. Coordinamos contigo la entrega de llaves y te avisamos cuando esté listo.']],ba:1},
+  faq:[['¿Cuánto demora?','Interior Esencial toma alrededor de 1 hora. Una Restauración Interior puede llegar a 8 y comienza entre 08:00 y 12:00 para terminar el mismo día.'],['¿Qué nivel necesito?','Si el auto está razonablemente cuidado, Esencial. Si hay manchas difíciles, olores, tapices sucios o uso intensivo, Restauración. Si no sabes, mándanos fotos y te decimos.'],['¿Tengo que quedarme?','No es necesario. Coordinamos contigo la entrega de llaves y te avisamos cuando esté listo.']],ba:1},
  exterior:{pick:'Elige el lavado',tile:'Exterior',menu:'Exterior',h1:'Lavado exterior de autos a domicilio',img:'p-exterior',timg:'t-exterior',alt:'Auto gris oscuro durante el lavado, con la van de FH Detailing al fondo',
-  intro:'Un lavado rápido o uno detallado, por fuera. Llegamos con agua propia: no usamos tu llave.',
+  intro:'Lavado detallado por fuera. Llegamos con agua propia: no usamos tu llave.',
   tiers:[
-   {name:'Lavado Express',short:'Express',time:'1 h',p:{sedan:15000,suv:18000},img:'c-express',alt:'Camioneta negra recién lavada, con espuma en el piso y la van al fondo',desc:'Lavado rápido por fuera, sin detallado.',
-    inc:['Prelavado con espuma','Shampoo desincrustante','Enjuague','Lavado de contacto','Enjuague final y secado'],exc:['Detallado de rincones con brochas','Interior']},
-   {name:'Lavado detallado exterior',short:'Detallado',time:'1 a 1,5 h',p:{sedan:20000,suv:25000},img:'c-detallado',alt:'Auto durante el lavado detallado, con la van al fondo',desc:'Recupera el brillo y cuida tu pintura del día a día. Ideal cada dos o tres semanas.',hot:1,badge:'El más pedido',
+   {name:'Lavado detallado exterior',short:'Detallado',time:'1 a 1,5 h',p:{sedan:20000,suv:25000},img:'c-express',alt:'Camioneta negra con espuma durante el lavado detallado exterior, con la van de FH Detailing al fondo',desc:'Recupera el brillo y cuida tu pintura del día a día. Ideal cada dos o tres semanas.',hot:1,badge:'El más pedido',
     inc:['Lavado con espuma activa de pH neutro','Carrocería, vidrios y espejos','Llantas tratadas con químicos específicos','Abrillantado de neumáticos']}],
   faq:[['¿Usan el agua de mi casa?','No. Llevamos estanque de agua y energía propios. No conectamos nada a tu casa ni a tu oficina.'],['¿Cada cuánto conviene lavarlo?','El lavado detallado funciona bien como mantención cada dos o tres semanas.']]},
  packs:{pick:'Elige tu pack',tile:'Interior y exterior',menu:'Interior y exterior',h1:'Lavado completo de autos a domicilio',img:'p-packs',timg:'t-packs',alt:'La van de FH Detailing con las puertas abiertas junto a una camioneta',
   intro:'El vehículo completo, por dentro y por fuera, con valor de pack.',
   tiers:[
-   {name:'Pack Esencial',short:'Esencial',time:'2 h',p:{sedan:45000,suv:55000},o:{sedan:55000,suv:70000},img:'c-pack-esencial',alt:'La van trabajando junto a una camioneta en una calle residencial',desc:'Interior Esencial más lavado exterior.',hot:1,badge:'Precio de pack',
+   {name:'Pack Esencial',short:'Esencial',time:'2 h',p:{sedan:35000,suv:40000},img:'c-pack-esencial',alt:'La van trabajando junto a una camioneta en una calle residencial',desc:'Interior Esencial más lavado exterior.',hot:1,badge:'Precio de pack',
     inc:['Interior: aspirado, superficies, plásticos, puertas y vidrios','Exterior: pintura, llantas y neumáticos','Todo en una sola visita']},
-   {name:'Pack Restauración',short:'Restauración',time:'7 a 9 h',p:{sedan:95000,suv:110000},o:{sedan:100000,suv:120000},img:'c-pack-restauracion',alt:'La van trabajando junto a un 4x4 blanco frente a un edificio',desc:'Restauración Interior más lavado exterior.',
+   {name:'Pack Restauración',short:'Restauración',time:'7 a 9 h',p:{sedan:95000,suv:110000},img:'c-pack-restauracion',alt:'La van trabajando junto a un 4x4 blanco frente a un edificio',desc:'Restauración Interior más lavado exterior.',
     inc:['Todo el Interior Esencial','Butacas y tapices con extracción','Manchas difíciles y neutralización de olores','Rieles, costuras y bajo asientos','Exterior: pintura, llantas y neumáticos'],note:'Comienza entre 08:00 y 12:00 para terminar el mismo día.'}],
   faq:[['¿Cuánto ahorro con un pack?','Siempre pagas menos que pidiendo los dos servicios por separado. En cada pack ves tachado el valor por separado y cuánto ahorras.'],['¿Se hace todo el mismo día?','Sí, el vehículo completo en una sola visita.']]},
  proteccion:{pick:'Elige la protección',tile:'Protección cerámica',menu:'Protección',h1:'Sellado cerámico y PPF',img:'p-proteccion',timg:'t-proteccion',alt:'SUV azul con cinta de protección, lista para la corrección de pintura',
@@ -643,26 +693,22 @@ const P={
     inc:['Descontaminación química y mecánica de la pintura','Pulido de 3 pasos: corrección, refinado y abrillantado','Eliminación de rayas superficiales y marcas de lavadero','Sellado cerámico de grado profesional','Interior Esencial sin costo, sujeto a evaluación']},
    {name:'Protección PPF',short:'PPF',time:'Según superficie',cot:1,img:'c-ppf',alt:'Pantalla multimedia y tablero de una camioneta',desc:'Lámina transparente para lo que se raya con mirarlo.',
     inc:['Paneles negro piano exteriores: pilares, molduras y aplicaciones','Paneles negro piano interiores: consola y marcos','Pantalla multimedia, con corte a medida y sensibilidad táctil intacta']},
-      {name:'Mantención cerámica',short:'Mantención cerámica',time:'1,5 a 2 h',p:{sedan:40000,suv:50000},img:'c-mantencion',alt:'Capó azul con brillo después del lavado',desc:'Exclusivo para vehículos con tratamiento cerámico vigente.',
-    inc:['Shampoo de pH neutro compatible con cerámico','Refuerzo para la capa cerámica existente','Aspirado interior','Vidrios y superficies interiores','Llantas y neumáticos'],exc:['Descontaminación','Ceras']}],
+   {name:'Sellado completo moto',short:'Sellado moto',time:'Jornada completa',cot:1,cer:1,veh:'moto',img:'c-moto-sellado',alt:'Manillar y carenado de una moto deportiva',desc:'La suciedad deja de adherirse y cada lavado posterior toma la mitad del tiempo.',
+    inc:['Carenado y plásticos','Micas','Mangueras','Llantas']}],
   faq:[['¿Por qué no publican el precio?','Porque depende del tamaño del vehículo y del trabajo de corrección que necesite la pintura. Lo conversamos contigo y te cotizamos con fotos.'],['¿Cuánto dura el sellado cerámico?','Protección de hasta 3 años.'],['¿Cómo se mantiene después?','Con la mantención cerámica, que está en esta misma página: un lavado compatible con el cerámico que refuerza la capa existente.'],['¿Qué es la mantención cerámica?','Es el lavado para vehículos con tratamiento cerámico vigente. No incluye descontaminación ni ceras, porque dañan o interfieren con el cerámico.']]},
  moto:{pick:'Elige el servicio',tile:'Moto',menu:'Moto',h1:'Lavado y detallado de motos a domicilio',img:'p-moto',timg:'t-moto',alt:'Estanque amarillo de una moto deportiva',veh:'moto',
-  intro:'Para motos pisteras y de ciudad, en tu casa o tu trabajo.',
+  intro:'Lavado rápido para motos de calle, en tu casa o tu trabajo.',
   tiers:[
-   {name:'Lavado Express moto',short:'Express',time:'1 h',p:{moto:20000},img:'c-moto-express',alt:'Moto deportiva amarilla en un taller',desc:'Lavado rápido por fuera, sin detallado.',
-    inc:['Prelavado con espuma','Shampoo desincrustante','Enjuague y lavado de contacto','Enjuague final y secado'],exc:['Detallado de rincones con brochas']},
-   {name:'Detallado moto pistera',short:'Detallado',time:'2 h',p:{moto:35000},img:'c-moto-detallado',alt:'Estanque de una moto deportiva',desc:'Lavado y detallado completo, como mantención de uso urbano.',hot:1,badge:'El más pedido',
-    inc:['Carenado y plásticos','Llantas y neumáticos','Cadena y zonas de contacto','Micas y vidrios']},
-   {name:'Sellado completo moto',short:'Sellado completo',time:'Jornada completa',cot:1,cer:1,img:'c-moto-sellado',alt:'Manillar y carenado de una moto deportiva',desc:'La suciedad deja de adherirse y cada lavado posterior toma la mitad del tiempo.',
-    inc:['Carenado y plásticos','Micas','Mangueras','Llantas']}],
+   {name:'Lavado express moto',short:'Express',time:'1 h',p:{moto:10000},img:'c-moto-express',alt:'Moto deportiva amarilla en un taller',desc:'Espuma, enjuague y secado. Rápido y a buen precio, para el día a día.',
+    inc:['Espuma','Enjuague','Secado']}],
   faq:[['¿Atienden motos de cross o ATV?','Sí, en Off Road, con valores propios.'],['¿Qué incluye el sellado completo?','Sellamos carenado y plásticos, micas, mangueras y llantas. Se cotiza según la moto.']]},
  offroad:{pick:'Elige tu máquina',tile:'Off Road',menu:'Off Road',h1:'Lavado de moto cross, ATV y UTV',img:'p-offroad',timg:'t-offroad',alt:'ATV cubierto de espuma durante el lavado',veh:'off',
-  intro:'Una moto de enduro que vuelve del cerro no se lava como un auto: el barro seco se pega a la suspensión y la arena entra en cada unión. Vamos donde esté la máquina.',
+  intro:'En Antofagasta las máquinas vuelven con arena y polvo. Las lavamos donde estén: en tu casa, un taller o el club.',
   tiers:[
-   {name:'Moto cross',short:'Moto cross',time:'2 h',p:{off:40000},desc:'Para motos de enduro y cross.',inc:['Desbarrado','Suspensión','Cadena y piñones']},
-   {name:'ATV o cuatrimoto',short:'ATV',time:'2 h',p:{off:50000},desc:'Plásticos, neumáticos y chasis expuesto.',inc:['Plásticos','Neumáticos','Chasis expuesto']},
-   {name:'UTV de 2 plazas',short:'UTV 2 plazas',time:'3 a 4 h',p:{off:65000},desc:'Interior, exterior y jaula.',inc:['Interior','Exterior','Jaula']},
-   {name:'UTV de 4 plazas',short:'UTV 4 plazas',time:'3 a 4 h',p:{off:80000},desc:'Suma la segunda corrida de butacas.',inc:['Todo lo del UTV de 2 plazas','Segunda corrida de butacas']}],
+   {name:'Moto cross',short:'Moto cross',time:'2 h',p:{off:20000},desc:'Lavado completo para motos de enduro y cross.',inc:['Prelavado','Enjuague','Lavado de contacto','Enjuague final','Limpieza de llantas y neumáticos']},
+   {name:'ATV o cuatrimoto',short:'ATV',time:'2 h',p:{off:25000},desc:'Lavado completo de cuatrimoto.',inc:['Prelavado','Enjuague','Lavado de contacto','Enjuague final','Limpieza de llantas y neumáticos']},
+   {name:'UTV de 2 plazas',short:'UTV 2 plazas',time:'3 a 4 h',p:{off:45000},desc:'Lavado completo, con interior y jaula.',inc:['Todo el lavado de moto cross y ATV','Interior y jaula']},
+   {name:'UTV de 4 plazas',short:'UTV 4 plazas',time:'3 a 4 h',p:{off:55000},desc:'Suma la segunda corrida de butacas.',inc:['Todo lo del UTV de 2 plazas','Segunda corrida de butacas']}],
   note:'El valor final depende del estado en que venga la máquina. Mándanos una foto y te lo confirmamos antes de agendar.',
   faq:[['¿El valor es fijo?','Es referencial. El valor final depende del estado en que venga la máquina: mándanos una foto y te lo confirmamos antes de agendar.'],['¿Dónde lo hacen?','Donde esté la máquina: tu casa, un taller o el club.']]},
  empresas:{tile:'Empresas y flotas',h1:'Lavado y detailing para flotas',img:'p-empresas',timg:'t-empresas',alt:'La van de FH Detailing junto a una camioneta de flota frente a un edificio de oficinas',
@@ -673,9 +719,8 @@ const P={
 const ORDER=['interior','exterior','packs','proteccion','moto','offroad','empresas'];
 const CATS=[
  {id:'limpieza',name:'Limpieza',veh:1,groups:[['interior','Interior'],['exterior','Exterior'],['packs','Interior y exterior']]},
- {id:'proteccion',name:'Protección',veh:1,groups:[['proteccion','Cerámico, PPF y mantención']]},
- {id:'motos',name:'Motos',groups:[['moto','Pisteras y de ciudad']]},
- {id:'offroad',name:'Off Road',groups:[['offroad','Cross, ATV y UTV']]}
+ {id:'proteccion',name:'Protección',msg:'Se cotiza con fotos de tu vehículo.',groups:[['proteccion','Sellado cerámico y PPF']]},
+ {id:'motos',name:'Motos y off road',msg:'Un valor por moto o máquina.',groups:[['moto','Motos de calle'],['offroad','Cross, ATV y UTV']]}
 ];
 const GENERAL_FAQ=[
  ['¿Necesito tener agua o electricidad disponible?','No. Llevamos nuestra propia agua, energía y herramientas. No conectamos nada a tu casa ni a tu oficina.'],
@@ -719,12 +764,21 @@ function bindSeg(root,onChange){
 
 /* ---------- inicio ---------- */
 let home=null, homeBound=false;
-function rowHTML(k,pg,t,i,thumb){
-  return `<button class="row" data-k="${k}" data-i="${i}">${thumb?`<span class="row-img"><img src="${IMG[t.img]}" alt="" loading="lazy"></span>`:''}<span class="row-n">${t.name}<small>${t.time}</small></span><span class="row-r">${t.cot?'<span class="row-p q">A cotizar</span>':`<span class="row-p"><span class="num" data-price data-k="${k}" data-i="${i}">${fmt(priceOf(t,pg))}</span>${t.o?`<s>${fmt(t.o[vkey(pg)])}</s>`:''}</span>`}<span class="row-go" aria-hidden="true"></span></span></button>`;
+function itemHTML(k,pg,t,i,thumb){
+  const price=t.cot?'<span class="row-p q">A cotizar</span>':`<span class="row-p"><span class="num" data-price data-k="${k}" data-i="${i}">${fmt(priceOf(t,pg))}</span></span>`;
+  const cta=t.cot?(t.cer?'Quiero cotizar un tratamiento cerámico':'Quiero cotizar este servicio'):'Agendar este servicio';
+  return `<div class="svc-i"><button class="row" type="button" aria-expanded="false" data-k="${k}" data-i="${i}">${thumb?`<span class="row-img"><img src="${IMG[t.img]}" alt="" loading="lazy"></span>`:''}<span class="row-n">${t.name}<small>${t.time}</small></span><span class="row-r">${price}<i class="chev" aria-hidden="true"></i></span></button><div class="svc-d"><div><div class="svc-dd">${t.img?`<figure class="svc-img"><img src="${IMG[t.img]}" alt="${t.alt||''}" loading="lazy"></figure>`:''}<div class="svc-tx"><p class="svc-desc">${t.desc}</p><ul class="chk">${t.inc.map(x=>`<li>${x}</li>`).join('')}${(t.exc||[]).map(x=>`<li class="n">${x}</li>`).join('')}</ul>${t.note?`<p class="tier-note">${t.note}</p>`:''}<button class="pill pill--teal" type="button" data-book data-k="${k}" data-i="${i}">${WAI} ${cta}</button></div></div></div></div></div>`;
 }
 function catHTML(c,on){
-  return `<div class="cat-panel${on?' on':''}" id="cat-${c.id}" role="tabpanel" aria-labelledby="tab-${c.id}"><h3 class="cat-h">${c.name}</h3><div class="menu${c.groups.length===1?' one':''}">${c.groups.map(([k,label])=>{const pg=P[k], thumb=pg.tiers.every(t=>t.img);
-    return `<div class="mg"><div class="mg-h"><h4 class="mg-t">${label}</h4><a class="lnk" href="#/${k}">Qué incluye</a></div>${pg.tiers.map((t,i)=>rowHTML(k,pg,t,i,thumb)).join('')}</div>`}).join('')}</div></div>`;
+  return `<div class="cat-panel${on?' on':''}" id="cat-${c.id}" role="tabpanel" aria-labelledby="tab-${c.id}"><h3 class="cat-h">${c.name}</h3><div class="menu">${c.groups.map(([k,label])=>{const pg=P[k], thumb=pg.tiers.every(t=>t.img);
+    return `<div class="mg"><div class="mg-h"><h4 class="mg-t">${label}</h4></div>${pg.tiers.map((t,i)=>itemHTML(k,pg,t,i,thumb)).join('')}</div>`}).join('')}</div></div>`;
+}
+function toggleSvc(r){
+  const it=r.parentElement, open=!it.classList.contains('open'), panel=it.closest('.cat-panel');
+  if(panel) $$('.svc-i.open',panel).forEach(x=>{if(x!==it){x.classList.remove('open'); $('.row',x).setAttribute('aria-expanded','false')}});
+  it.classList.toggle('open',open); r.setAttribute('aria-expanded',open);
+  const pane=it.closest('.svc-body');
+  if(open&&pane&&getComputedStyle(pane).overflowY==='auto') setTimeout(()=>{const a=it.getBoundingClientRect(), b=pane.getBoundingClientRect(); if(a.bottom>b.bottom) pane.scrollBy({top:Math.min(a.bottom-b.bottom+16,a.top-b.top-70),behavior:RM?'auto':'smooth'})},RM?0:470);
 }
 function offersLD(){
   const items=[];
@@ -744,20 +798,25 @@ function fillHome(app){
 }
 function bindCats(app){
   const bar=$('#cats',app); if(!bar) return;
-  const tabs=$$('[role="tab"]',bar), ind=$('.cats-ind',bar), seg=$('#segWrap',app);
-  const place=()=>{const on=tabs.find(t=>t.getAttribute('aria-selected')==='true'); if(on&&on.offsetWidth){ind.style.width=on.offsetWidth+'px'; ind.style.transform=`translateX(${on.offsetLeft}px) skewX(calc(var(--slant)*-1))`}};
+  const tabs=$$('[role="tab"]',bar), ind=$('.cats-ind',bar), seg=$('#segWrap',app), list=$('#menuList',app);
+  const place=()=>{const on=tabs.find(t=>t.getAttribute('aria-selected')==='true'); if(!on||!on.offsetWidth) return;
+    if(getComputedStyle(bar).flexDirection==='column'){ind.style.width=''; ind.style.height=on.offsetHeight+'px'; ind.style.transform=`translateY(${on.offsetTop}px)`}
+    else {ind.style.height=''; ind.style.width=on.offsetWidth+'px'; ind.style.transform=`translateX(${on.offsetLeft}px) skewX(calc(var(--slant)*-1))`}};
+  const fit=()=>{};
   const select=(t,focus)=>{
     tabs.forEach(x=>{const sel=x===t, pn=$('#'+x.getAttribute('aria-controls'),app); x.setAttribute('aria-selected',sel); x.tabIndex=sel?0:-1; pn.classList.toggle('on',sel); if(sel){pn.classList.remove('in'); void pn.offsetWidth; pn.classList.add('in')}});
-    const c=CATS.find(c=>c.id===t.dataset.cat); seg.classList.toggle('off',!c.veh);
+    const pane=bar.closest('.svc').querySelector('.svc-body'); if(pane) pane.scrollTop=0;
+    const c=CATS.find(c=>c.id===t.dataset.cat); seg.classList.toggle('off',!c.veh); const sm=$('#segMsg',app); if(sm) sm.textContent=c.msg||'';
     if(c.veh) $$('[data-seg]',seg).forEach(x=>x._place&&x._place());
     place(); if(focus) t.focus({preventScroll:true});
-    bar.scrollTo({left:Math.max(0,t.offsetLeft-24),behavior:RM?'auto':'smooth'});
+    if(getComputedStyle(bar).flexDirection!=='column') bar.scrollTo({left:Math.max(0,t.offsetLeft-24),behavior:RM?'auto':'smooth'});
   };
   tabs.forEach((t,i)=>{
     t.addEventListener('click',()=>select(t));
-    t.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault(); select(tabs[(i+(e.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length],true)}});
+    t.addEventListener('keydown',e=>{const k=e.key; if(['ArrowRight','ArrowLeft','ArrowDown','ArrowUp'].includes(k)){e.preventDefault(); const d=(k==='ArrowRight'||k==='ArrowDown')?1:-1; select(tabs[(i+d+tabs.length)%tabs.length],true)}});
   });
-  bar._place=place; requestAnimationFrame(place); (document.fonts?document.fonts.ready:Promise.resolve()).then(place);
+  bar._place=place; bar._fit=fit; bar._select=id=>{const t=tabs.find(x=>x.dataset.cat===id); t&&select(t)};
+  requestAnimationFrame(()=>{place(); fit()}); (document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{place(); fit()});
 }
 function updateHomePrices(root){
   $$('[data-price]',root).forEach(el=>{const pg=P[el.dataset.k], t=pg.tiers[+el.dataset.i]; animNum(el,priceOf(t,pg)); const s=el.parentElement.querySelector('s'); if(s&&t.o) s.textContent=fmt(t.o[vkey(pg)]);});
@@ -775,7 +834,7 @@ function showHome(){
       app.append(home); home=null;
       $$('[data-seg] button',app).forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===veh));
       $$('[data-seg]',app).forEach(x=>x._place&&x._place());
-      const cb=$('#cats',app); cb&&cb._place&&cb._place();
+      const cb=$('#cats',app); if(cb){cb._place&&cb._place(); cb._fit&&cb._fit()}
       updateHomePrices(app);
     } else {
       const t=$('#tpl-home'); if(!t) return;
@@ -809,7 +868,7 @@ function renderPage(k){
   detachHome();
   const pg=P[k], app=$('#app'); app.className='view';
   const f=fromPrice(k,veh), showSeg=pg.tiers&&!pg.veh&&pg.tiers.some(t=>!t.cot), allImg=pg.tiers&&pg.tiers.every(t=>t.img);
-  let h=`<div class="wrap"><nav class="crumb" aria-label="Ruta"><a href="#/">Inicio</a><span aria-hidden="true">/</span><span>${pg.tile}</span></nav></div>
+  let h=`<div class="wrap"><a class="back" href="${k==='empresas'?'#empresas':'#/'}">Volver al inicio</a></div>
   <section class="ph"><div class="wrap ph-grid"><div><h1 class="disp ph-h">${pg.h1}</h1><p class="ph-p">${pg.intro}</p>
    ${k==='empresas'?`<div class="hero-cta"><a class="pill pill--teal" data-wa="empresa" href="#" target="_blank" rel="noopener">${WAI} Cotizar para mi empresa</a></div>`:(k==='proteccion'?`<div class="ph-from"><span>Sellado y PPF</span><b class="num" style="font-size:22px">A cotizar</b></div>`:(f?`<div class="ph-from"><span>Desde</span><b class="num" data-from>${fmt(f)}</b></div>`:''))}
    </div><figure class="ph-img"><img src="${IMG[pg.img]}" alt="${pg.alt}"></figure></div></section>`;
@@ -826,7 +885,7 @@ function renderPage(k){
     h+=`<section class="sec" style="padding-top:0"><div class="wrap res-grid"><div><h2 class="disp h2">Antes y después</h2><p class="sub">Arrastra la línea para comparar.</p></div>${baHTML()}</div></section>`;
   }
   h+=`<section class="sec" style="padding-top:0"><div class="wrap faq-grid"><h2 class="disp h2">Preguntas</h2><div class="acc">${accHTML(pg.faq)}</div></div></section>
-  <section class="sec" style="padding-top:0"><div class="wrap more"><h2 class="disp h2">Otros servicios</h2><div class="tiles">${tilesHTML(ORDER.filter(x=>x!==k))}</div></div></section>`;
+`;
   app.innerHTML=h;
   if(showSeg) bindSeg(app,()=>{
     $('[data-from]',app)&&animNum($('[data-from]',app),fromPrice(k,veh));
@@ -842,35 +901,52 @@ function renderPage(k){
 /* ---------- reserva ---------- */
 const bk=$('#bk'), bkPanel=$('.bk-panel',bk); let cur=null, lastF=null, when='Lo antes posible';
 function sumHTML(t,pg){
-  const vk=vkey(pg), V=VEH[vk], pr=priceOf(t,pg);
-  return `<div><dt>${vk==='off'?'Máquina':'Vehículo'}</dt><dd>${vk==='off'?t.short:V.n}</dd></div><div><dt>Duración</dt><dd>${t.time}</dd></div><div><dt>Valor</dt><dd>${pr?fmt(pr):'A cotizar'}</dd></div>`;
+  const vk=t.veh||vkey(pg), V=VEH[vk], pr=priceOf(t,pg);
+  return `${t.cot?'':`<div><dt>${vk==='off'?'Máquina':'Vehículo'}</dt><dd>${vk==='off'?t.short:V.n}</dd></div>`}<div><dt>Duración</dt><dd>${t.time}</dd></div><div><dt>Valor</dt><dd>${pr?fmt(pr):'A cotizar'}</dd></div>`;
 }
 function bkUpdate(){
-  const {t,pg}=cur, vk=vkey(pg), V=VEH[vk], pr=priceOf(t,pg), car=$('#bkCar').value.trim();
+  const {t,pg}=cur, vk=t.veh||vkey(pg), V=VEH[vk], pr=priceOf(t,pg), car=$('#bkCar').value.trim();
   const vtxt=V.s?`${V.n} (${V.s})`:V.n;
-  const vl=vk==='off'?[]:['• Vehículo: '+vtxt];
+  const vl=(vk==='off'||t.cot)?[]:['• Vehículo: '+vtxt];
   const lines=t.cot
    ?['Hola FH Detailing, quiero cotizar:','','• Servicio: '+t.name,...vl,'• Marca y modelo: '+car,'• Cuándo me acomoda: '+when,'','Les envío fotos de mi vehículo. ¿Cuándo podemos conversarlo?']
    :['Hola FH Detailing, quiero agendar:','','• Servicio: '+t.name,...vl,'• Marca y modelo: '+car,'• Duración estimada: '+t.time,'• Valor referencial: '+fmt(pr),'• Cuándo me acomoda: '+when,'','¿Qué disponibilidad tienen?'];
   $('#bkGo').href=wa(lines.join('\n'));
 }
 function openBk(k,i){
-  const pg=P[k], t=pg.tiers[i]; cur={t,pg}; lastF=document.activeElement;
-  $('#bkK').textContent=t.cot?'Tu cotización':'Tu reserva'; $('#bkT').textContent=t.name; $('#bkSum').innerHTML=sumHTML(t,pg);
+  const pg=P[k], t=pg.tiers[i]; cur={t,pg};
+  $('#bkK').textContent=t.cot?'Tu cotización':'Tu reserva'; $('#bkT').textContent=t.name; $('#bkSum').innerHTML=sumHTML(t,pg); $('#bkSum').classList.toggle('two',!!t.cot);
   $('#bkGo').innerHTML=WAI+' '+(t.cot?(t.cer?'Quiero cotizar un tratamiento cerámico':'Quiero cotizar este servicio'):'Enviar por WhatsApp');
-  $('#bkCar').placeholder=VEH[vkey(pg)].ej;
-  bkUpdate(); bk.hidden=false; document.documentElement.classList.add('lock'); dock.classList.remove('on');
-  requestAnimationFrame(()=>requestAnimationFrame(()=>{bk.classList.add('on'); bkPanel.focus({preventScroll:true})}));
+  $('#bkCar').placeholder=VEH[t.veh||vkey(pg)].ej;
+  bkUpdate(); openSheet(bk);
 }
-function closeBk(){ if(bk.hidden) return; bk.classList.remove('on'); document.documentElement.classList.remove('lock'); setTimeout(()=>{bk.hidden=true; lastF&&lastF.focus({preventScroll:true}); onScroll()},RM?0:480); }
-bk.addEventListener('click',e=>{if(e.target.closest('[data-x]')) closeBk()});
+let openS=null;
+function openSheet(el){
+  lastF=document.activeElement; openS=el; el.hidden=false; document.documentElement.classList.add('lock'); dock.classList.remove('on'); $('#hd').classList.remove('dk');
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{el.classList.add('on'); $('.bk-panel',el).focus({preventScroll:true})}));
+}
+function closeSheet(){
+  const el=openS; if(!el) return; el.classList.remove('on'); document.documentElement.classList.remove('lock'); openS=null;
+  setTimeout(()=>{el.hidden=true; lastF&&lastF.focus({preventScroll:true}); onScroll()},RM?0:480);
+}
+$$('.bk').forEach(el=>el.addEventListener('click',e=>{if(e.target.closest('[data-x]')) closeSheet()}));
 $('#bkCar').addEventListener('input',bkUpdate);
 $$('#bkWhen button').forEach(b=>b.addEventListener('click',()=>{$$('#bkWhen button').forEach(x=>x.setAttribute('aria-pressed',x===b)); when=b.textContent; bkUpdate()}));
 addEventListener('keydown',e=>{
-  if(e.key==='Escape') closeBk();
-  if(e.key==='Tab'&&!bk.hidden){const f=$$('a[href],button,input',bk).filter(x=>x.offsetParent!==null); const a=f[0], z=f[f.length-1];
-    if(e.shiftKey&&(document.activeElement===a||document.activeElement===bkPanel)){e.preventDefault();z.focus()} else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}
+  if(!lb.hidden){ if(e.key==='Escape') closeLb(); else if(e.key==='ArrowRight') navLb(1); else if(e.key==='ArrowLeft') navLb(-1); return; }
+  if(e.key==='Escape') closeSheet();
+  if(e.key==='Tab'&&openS){const pn=$('.bk-panel',openS), f=$$('a[href],button,input',openS).filter(x=>x.offsetParent!==null); const a=f[0], z=f[f.length-1];
+    if(e.shiftKey&&(document.activeElement===a||document.activeElement===pn)){e.preventDefault();z.focus()} else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}
 });
+
+/* ---------- galería ---------- */
+const lb=$('#lb'), lbImg=$('#lbImg'), lbCap=$('#lbCap'); let lbI=0, lbList=[], lbLast=null;
+function showLb(){const im=lbList[lbI]; lbImg.src=im.src; lbImg.alt=im.alt; lbCap.textContent=im.alt}
+function openLb(i){lbList=$$('#trabajos [data-gal] img'); if(!lbList.length) return; lbI=i; lbLast=document.activeElement; showLb(); lb.hidden=false; document.documentElement.classList.add('lock'); requestAnimationFrame(()=>requestAnimationFrame(()=>{lb.classList.add('on'); $('.lb-x',lb).focus({preventScroll:true})}))}
+function closeLb(){lb.classList.remove('on'); document.documentElement.classList.remove('lock'); setTimeout(()=>{lb.hidden=true; lbLast&&lbLast.focus({preventScroll:true})},RM?0:300)}
+function navLb(d){lbI=(lbI+d+lbList.length)%lbList.length; showLb()}
+lb.addEventListener('click',e=>{const n=e.target.closest('[data-lb]'); if(n){navLb(+n.dataset.lb);return} if(e.target.closest('[data-lbx]')||e.target===lb){closeLb()}});
+let lbX=null; lb.addEventListener('pointerdown',e=>{lbX=e.clientX}); lb.addEventListener('pointerup',e=>{if(lbX!==null&&Math.abs(e.clientX-lbX)>45&&!e.target.closest('button')) navLb(e.clientX<lbX?1:-1); lbX=null});
 
 /* ---------- antes / después ---------- */
 function bindBA(root){
@@ -888,11 +964,15 @@ function bindWA(root){ $$('[data-wa]',root).forEach(a=>a.href=wa(MSG[a.dataset.w
 
 /* ---------- navegación ---------- */
 function route(){
-  const h=location.hash, m=h.match(/^#\/(\w+)/);
-  if(m&&P[m[1]]){ renderPage(m[1]); scrollTo(0,0); }
-  else {
+  const h=location.hash, m=h.match(/^#\/(\w+)/), hd=()=>parseInt(getComputedStyle(document.documentElement).getPropertyValue('--hd'))||60;
+  const go=el=>requestAnimationFrame(()=>scrollTo({top:el.getBoundingClientRect().top+scrollY-hd()-12,behavior:RM?'auto':'smooth'}));
+  if(m&&m[1]==='empresas'){ renderPage('empresas'); scrollTo(0,0); }
+  else if(m&&P[m[1]]){
+    showHome(); const c=CATS.find(c=>c.groups.some(g=>g[0]===m[1])), bar=$('#cats');
+    if(c&&bar&&bar._select) bar._select(c.id); const el=$('#precios'); if(el) go(el);
+  } else {
     showHome();
-    if(h&&h.length>1&&!h.startsWith('#/')){ const el=document.getElementById(h.slice(1)); if(el) requestAnimationFrame(()=>scrollTo({top:el.getBoundingClientRect().top+scrollY-(parseInt(getComputedStyle(document.documentElement).getPropertyValue('--hd'))||60)-12,behavior:RM?'auto':'smooth'})); }
+    if(h&&h.length>1&&!h.startsWith('#/')){ const el=document.getElementById(h.slice(1)); if(el) go(el); }
     else if(h==='#/'||h===''){ scrollTo(0,0); }
   }
   onScroll();
@@ -908,14 +988,19 @@ function onScroll(){
   let show=y>vh*.7;
   if(end&&end.getBoundingClientRect().top<vh) show=false;
   if(menu){const r=menu.getBoundingClientRect(); if(r.top<vh*.5&&r.bottom>vh*.5) show=false;}
-  dock.classList.toggle('on',show&&bk.hidden); $('#hd').classList.toggle('dk',show&&bk.hidden);
+  dock.classList.toggle('on',show&&!openS); $('#hd').classList.toggle('dk',show&&!openS);
   tick=false;
 }
 addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(onScroll)}},{passive:true});
-addEventListener('resize',()=>{$$('[data-seg]').forEach(s=>s._place&&s._place()); const cb=$('#cats'); cb&&cb._place&&cb._place(); onScroll()});
-$('#app').addEventListener('click',e=>{const b=e.target.closest('[data-book],.row[data-k]'); if(b) openBk(b.dataset.k,+b.dataset.i)});
+addEventListener('resize',()=>{$$('[data-seg]').forEach(s=>s._place&&s._place()); const cb=$('#cats'); if(cb){cb._place&&cb._place(); cb._fit&&cb._fit()} onScroll()});
+$('#app').addEventListener('click',e=>{
+  const b=e.target.closest('[data-book]'); if(b){openBk(b.dataset.k,+b.dataset.i);return}
+  const r=e.target.closest('.svc-i>.row'); if(r){toggleSvc(r);return}
+  if(e.target.closest('[data-howto]')){openSheet($('#howto'));return}
+  const g=e.target.closest('[data-gal]'); if(g){openLb(+g.dataset.gal)}
+});
 bindWA(document);
-const IMG={"c-ceramico": "assets/img/c-ceramico.webp", "c-detallado": "assets/img/c-detallado.webp", "c-esencial": "assets/img/c-esencial.webp", "c-express": "assets/img/c-express.webp", "c-mantencion": "assets/img/c-mantencion.webp", "c-moto-detallado": "assets/img/c-moto-detallado.webp", "c-moto-express": "assets/img/c-moto-express.webp", "c-moto-sellado": "assets/img/c-moto-sellado.webp", "c-pack-esencial": "assets/img/c-pack-esencial.webp", "c-pack-restauracion": "assets/img/c-pack-restauracion.webp", "c-ppf": "assets/img/c-ppf.webp", "c-restauracion": "assets/img/c-restauracion.webp", "p-empresas": "assets/img/p-empresas.webp", "p-exterior": "assets/img/p-exterior.webp", "p-interior": "assets/img/p-interior.webp", "p-moto": "assets/img/p-moto.webp", "p-offroad": "assets/img/p-offroad.webp", "p-packs": "assets/img/p-packs.webp", "p-proteccion": "assets/img/p-proteccion.webp", "t-empresas": "assets/img/t-empresas.webp", "t-exterior": "assets/img/t-exterior.webp", "t-interior": "assets/img/t-interior.webp", "t-moto": "assets/img/t-moto.webp", "t-offroad": "assets/img/t-offroad.webp", "t-packs": "assets/img/t-packs.webp", "t-proteccion": "assets/img/t-proteccion.webp"};
+const IMG={"c-ceramico": "assets/img/c-ceramico.webp", "c-esencial": "assets/img/c-esencial.webp", "c-express": "assets/img/c-express.webp", "c-moto-express": "assets/img/c-moto-express.webp", "c-moto-sellado": "assets/img/c-moto-sellado.webp", "c-pack-esencial": "assets/img/c-pack-esencial.webp", "c-pack-restauracion": "assets/img/c-pack-restauracion.webp", "c-ppf": "assets/img/c-ppf.webp", "p-empresas": "assets/img/p-empresas.webp", "p-exterior": "assets/img/p-exterior.webp", "p-interior": "assets/img/p-interior.webp", "p-moto": "assets/img/p-moto.webp", "p-offroad": "assets/img/p-offroad.webp", "p-packs": "assets/img/p-packs.webp", "p-proteccion": "assets/img/p-proteccion.webp", "t-empresas": "assets/img/t-empresas.webp", "t-exterior": "assets/img/t-exterior.webp", "t-interior": "assets/img/t-interior.webp", "t-moto": "assets/img/t-moto.webp", "t-offroad": "assets/img/t-offroad.webp", "t-packs": "assets/img/t-packs.webp", "t-proteccion": "assets/img/t-proteccion.webp"};
 route();
 })();
 </script>
